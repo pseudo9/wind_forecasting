@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSWP | Wind Energy Forecasting</title>
+    <meta name="description" content="Advanced LSTM-based deep learning for day-ahead wind power generation prediction in Germany">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="background-mesh"></div>
+    <div class="geometric-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="#data">Data</a></li>
+                <li><a href="#model">Model</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#insights">Insights</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="hero-title-line"><span>German</span></span>
+                    <span class="hero-title-line"><span>Wind Energy</span></span>
+                    <span class="hero-title-line"><span class="hero-highlight">Forecasting</span></span>
+                </h1>
+                <p class="hero-subtitle">
+                    Revolutionizing renewable energy prediction through advanced LSTM neural networks, achieving remarkable accuracy in day-ahead wind power generation forecasting across Germany's transmission grid zones.
+                </p>
+                <div class="hero-cta">
+                    <a href="#data" class="cta-primary">
+                        <span>Explore Data</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </a>
+                    <a href="#model" class="cta-secondary">
+                        <span>View Architecture</span>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-metrics">
+                <div class="metric-card">
+                    <div class="metric-number">5.64%</div>
+                    <div class="metric-label">Mean Error Rate</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">0.79</div>
+                    <div class="metric-label">R² Score</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-number">24h</div>
+                    <div class="metric-label">Forecast Window</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Section -->
+    <section id="data" class="section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-overline">Data Overview</span>
+                <h2 class="section-title"><span>Comprehensive Analysis</span></h2>
+                <p class="section-description">
+                    Deep dive into wind power generation data across Germany's four major transmission grid zones, featuring 40,801 wind farms with precise GPS coordinates.
+                </p>
+            </div>
+
+            <div class="data-section scroll-reveal">
+                <h3>Wind Farms Distribution by TSO Zone</h3>
+                <div class="chart-container">
+                    <canvas id="tsoChart"></canvas>
+                </div>
+            </div>
+
+            <div class="stats-grid stagger-container scroll-reveal">
+                <div class="stat-card">
+                    <div class="stat-label">Total Wind Farms</div>
+                    <div class="stat-value">40,801</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">GPS Coordinates</div>
+                    <div class="stat-value">39,594</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Time Period</div>
+                    <div class="stat-value">2015-2020</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Weather Data</div>
+                    <div class="stat-value">Hourly</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Model Section -->
+    <section id="model" class="section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-overline">Model Architecture</span>
+                <h2 class="section-title"><span>Deep Learning Design</span></h2>
+                <p class="section-description">
+                    Stacked LSTM neural network engineered for precise 24-hour ahead wind power forecasting with sophisticated feature engineering.
+                </p>
+            </div>
+
+            <div class="model-info scroll-reveal">
+                <div class="model-spec">
+                    <span class="spec-label">Input Dimension</span>
+                    <span class="spec-value">48 hours × 18 features</span>
+                </div>
+                <div class="model-spec">
+                    <span class="spec-label">Layer 1</span>
+                    <span class="spec-value">LSTM (64 units, ReLU)</span>
+                </div>
+                <div class="model-spec">
+                    <span class="spec-label">Layer 2</span>
+                    <span class="spec-value">LSTM (32 units, ReLU)</span>
+                </div>
+                <div class="model-spec">
+                    <span class="spec-label">Output Layer</span>
+                    <span class="spec-value">Dense (24 units)</span>
+                </div>
+                <div class="model-spec">
+                    <span class="spec-label">Optimizer</span>
+                    <span class="spec-value">Adam (lr=0.001)</span>
+                </div>
+            </div>
+
+            <div class="data-section scroll-reveal">
+                <h3>Feature Importance Analysis</h3>
+                <div class="chart-container">
+                    <canvas id="featureChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-overline">Performance Metrics</span>
+                <h2 class="section-title"><span>Model Results</span></h2>
+                <p class="section-description">
+                    Comprehensive evaluation across all transmission system operator zones demonstrating exceptional forecasting accuracy and reliability.
+                </p>
+            </div>
+
+            <div class="data-section scroll-reveal">
+                <h3>Error Rate by TSO Zone</h3>
+                <div class="chart-container">
+                    <canvas id="errorChart"></canvas>
+                </div>
+            </div>
+
+            <div class="data-section scroll-reveal">
+                <h3>R² Score Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="r2Chart"></canvas>
+                </div>
+            </div>
+
+            <div class="stats-grid stagger-container scroll-reveal">
+                <div class="stat-card">
+                    <div class="stat-label">Mean Error Rate</div>
+                    <div class="stat-value">5.64%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Mean Absolute Error</div>
+                    <div class="stat-value">923 MW</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">RMSE</div>
+                    <div class="stat-value">1,417 MW</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Best R² Score</div>
+                    <div class="stat-value">0.7874</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section id="insights" class="section">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <span class="section-overline">Key Findings</span>
+                <h2 class="section-title"><span>Strategic Insights</span></h2>
+                <p class="section-description">
+                    Analysis of wind energy generation patterns revealing critical trends, seasonal variations, and regional characteristics.
+                </p>
+            </div>
+
+            <div class="data-section scroll-reveal">
+                <h3>Wind Energy Growth Trajectory (2015-2020)</h3>
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <div class="insights-grid stagger-container scroll-reveal">
+                <div class="insight-card">
+                    <h4>Seasonal Patterns</h4>
+                    <p>Wind generation peaks dramatically in winter months (DJF) reaching optimal production levels, while summer months (JJA) experience reduced output due to meteorological patterns and stable atmospheric conditions.</p>
+                </div>
+                <div class="insight-card">
+                    <h4>Regional Variations</h4>
+                    <p>Northern transmission zones (TenneT, 50Hertz) dominate Germany's wind energy landscape with impressive 16,000 MW peak capacities each, leveraging favorable coastal wind conditions.</p>
+                </div>
+                <div class="insight-card">
+                    <h4>Power Curve Analysis</h4>
+                    <p>Wind turbines initiate power generation at 1.5-2 m/s cut-in speed and achieve maximum power output near 13 m/s, demonstrating optimal efficiency within specific velocity ranges.</p>
+                </div>
+                <div class="insight-card">
+                    <h4>Capacity Efficiency</h4>
+                    <p>Germany's wind infrastructure operates at 27.4% average capacity factor, reflecting the intermittent nature of wind resources while maintaining strong overall energy contribution.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2024 German Wind Energy Forecasting System | Advancing Renewable Energy Intelligence</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
