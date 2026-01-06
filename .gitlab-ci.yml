@@ -1,0 +1,15 @@
+image: alpine:latest
+
+pages:
+  stage: deploy
+  script:
+    - echo 'Deploying to GitLab Pages'
+  artifacts:
+    paths:
+      - index.html
+      - styles.css
+      - script.js
+    expire_in: 1 day
+  only:
+    - main
+
