@@ -3,13 +3,11 @@ image: alpine:latest
 pages:
   stage: deploy
   script:
-    - echo 'Deploying to GitLab Pages'
+    - mkdir -p public
+    - cp index.html styles.css script.js public/
   artifacts:
     paths:
-      - index.html
-      - styles.css
-      - script.js
-    expire_in: 1 day
+      - public
   only:
     - main
 

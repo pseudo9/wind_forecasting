@@ -8,10 +8,58 @@ document.addEventListener('DOMContentLoaded', function() {
     initSmoothScroll();
     initNavbarScroll();
     initScrollAnimations();
-    initMouseTracking();
     initCharts();
+    initAccordions();
 });
 
+// ===================================
+// Accordion Functionality
+// ===================================
+
+function initAccordions() {
+    const accordionItems = document.querySelectorAll('.accordion-item');
+    
+    accordionItems.forEach(item => {
+        const header = item.querySelector('.accordion-header');
+        const content = item.querySelector('.accordion-content');
+        
+        header.addEventListener('click', () => {
+            toggleAccordion(header);
+        });
+    });
+}
+
+function toggleAccordion(header) {
+    const content = header.nextElementSibling;
+    const arrow = header.querySelector('.accordion-arrow');
+    const isActive = content.classList.contains('active');
+    
+    // Close all other accordions
+    document.querySelectorAll('.accordion-content').forEach(item => {
+        if (item !== content) {
+            item.classList.remove('active');
+            item.style.maxHeight = null;
+            const itemArrow = item.previousElementSibling.querySelector('.accordion-arrow');
+            if (itemArrow) {
+                itemArrow.textContent = '▼';
+            }
+        }
+    });
+    
+    // Toggle current accordion
+    if (isActive) {
+        content.classList.remove('active');
+        content.style.maxHeight = null;
+        arrow.textContent = '▼';
+    } else {
+        content.classList.add('active');
+        content.style.maxHeight = content.scrollHeight + 'px';
+        arrow.textContent = '▲';
+    }
+}
+
+// ===================================
+// Navbar Scroll Effect
 // ===================================
 // Mobile Menu Toggle
 // ===================================
@@ -409,33 +457,31 @@ function initCharts() {
         });
     }
 
-    // Error Rate Chart
-    const errorCtx = document.getElementById('errorChart');
-    if (errorCtx) {
-        new Chart(errorCtx, {
-            type: 'bar',
-            data: {
-                labels: ['TenneT', '50Hertz', 'Amprion', 'TransnetBW'],
-                datasets: [{
-                    label: 'Error Rate (%)',
-                    data: [5.64, 6.12, 6.45, 6.89],
-                    backgroundColor: [
-                        chartColors.cyan,
-                        chartColors.indigo,
-                        chartColors.amber,
-                        chartColors.rose
-                    ],
-                    borderColor: [
-                        chartColors.cyanBorder,
-                        chartColors.indigoBorder,
-                        chartColors.amberBorder,
-                        chartColors.roseBorder
-                    ],
-                    borderWidth: 2,
-                    borderRadius: 8,
-                    borderSkipped: false
-                }]
-            },
+     // Error Rate Chart
+     const errorCtx = document.getElementById('errorChart');
+     if (errorCtx) {
+         new Chart(errorCtx, {
+             type: 'bar',
+             data: {
+                 labels: ['50 Hertz', 'Amprion', 'TransnetBW'],
+                 datasets: [{
+                     label: 'Error Rate (%)',
+                     data: [5.83, 4.81, 4.96],
+                     backgroundColor: [
+                         chartColors.cyan,
+                         chartColors.indigo,
+                         chartColors.amber
+                     ],
+                     borderColor: [
+                         chartColors.cyanBorder,
+                         chartColors.indigoBorder,
+                         chartColors.amberBorder
+                     ],
+                     borderWidth: 2,
+                     borderRadius: 8,
+                     borderSkipped: false
+                 }]
+             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
@@ -504,33 +550,31 @@ function initCharts() {
         });
     }
 
-    // R² Score Chart
-    const r2Ctx = document.getElementById('r2Chart');
-    if (r2Ctx) {
-        new Chart(r2Ctx, {
-            type: 'bar',
-            data: {
-                labels: ['TenneT', '50Hertz', 'Amprion', 'TransnetBW'],
-                datasets: [{
-                    label: 'R² Score',
-                    data: [0.7874, 0.7651, 0.7423, 0.7189],
-                    backgroundColor: [
-                        chartColors.cyan,
-                        chartColors.indigo,
-                        chartColors.amber,
-                        chartColors.rose
-                    ],
-                    borderColor: [
-                        chartColors.cyanBorder,
-                        chartColors.indigoBorder,
-                        chartColors.amberBorder,
-                        chartColors.roseBorder
-                    ],
-                    borderWidth: 2,
-                    borderRadius: 8,
-                    borderSkipped: false
-                }]
-            },
+     // R² Score Chart
+     const r2Ctx = document.getElementById('r2Chart');
+     if (r2Ctx) {
+         new Chart(r2Ctx, {
+             type: 'bar',
+             data: {
+                 labels: ['50 Hertz', 'Amprion', 'TransnetBW'],
+                 datasets: [{
+                     label: 'R² Score',
+                     data: [0.7781, 0.8387, 0.8844],
+                     backgroundColor: [
+                         chartColors.cyan,
+                         chartColors.indigo,
+                         chartColors.amber
+                     ],
+                     borderColor: [
+                         chartColors.cyanBorder,
+                         chartColors.indigoBorder,
+                         chartColors.amberBorder
+                     ],
+                     borderWidth: 2,
+                     borderRadius: 8,
+                     borderSkipped: false
+                 }]
+             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
