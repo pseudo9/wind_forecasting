@@ -1,0 +1,19 @@
+# Notebooks
+Notebooks/
+*.ipynb
+
+# Dataset files (too large for Vercel)
+dataset/
+
+# XML files
+*.xml
+
+# Test files
+test.txt
+
+# Git
+.git/
+.gitignore
+
+# README
+README.md
