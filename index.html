@@ -5,156 +5,159 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DSWP | Complete Wind Energy Forecasting Project Documentation</title>
     <meta name="description" content="Comprehensive German wind energy forecasting project documentation with detailed methodology from data preprocessing to modeling">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton:wght@400&family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <div class="background-mesh"></div>
-    <div class="geometric-overlay"></div>
+    <canvas id="windCanvas"></canvas>
+    <div class="noise-overlay"></div>
 
     <nav class="navbar">
-        <div class="nav-container">
-            <ul class="nav-menu">
+        <div class="nav-inner">
+            <div class="logo">
+                <span class="logo-mark">◆</span>
+                <span class="logo-text">DSWP</span>
+            </div>
+            <ul class="nav-links">
                 <li><a href="#overview">Overview</a></li>
-                <li><a href="#data-sources">Data</a></li>
-                <li><a href="#wind-farm-data">1. Wind Farm Data</a></li>
-                <li><a href="#weather-data">2. Weather Data</a></li>
-                <li><a href="#main-analysis">3. Main Analysis & EDA</a></li>
-                <li><a href="#feature-engineering">4. Feature Engineering</a></li>
-                <li><a href="#lstm-model">5. LSTM Modeling</a></li>
+                <li><a href="#data-collection">Data</a></li>
+                <li><a href="#wind-farm-data">1. Wind Farm</a></li>
+                <li><a href="#weather-data">2. Weather</a></li>
+                <li><a href="#main-analysis">3. Analysis</a></li>
+                <li><a href="#feature-engineering">4. Features</a></li>
+                <li><a href="#lstm-model">5. LSTM</a></li>
                 <li><a href="#results">Results</a></li>
             </ul>
-            <button class="mobile-menu-btn" aria-label="Toggle menu">
-                <span></span>
+            <button class="menu-toggle" aria-label="Toggle menu">
                 <span></span>
                 <span></span>
             </button>
         </div>
     </nav>
 
-    <section class="hero-section">
+    <section class="hero">
         <div class="hero-grid">
-            <div class="hero-content">
+            <div class="hero-main">
+                <div class="hero-label">
+                    <span class="label-dot"></span>
+                    <span>German Wind Energy Forecasting</span>
+                </div>
                 <h1 class="hero-title">
-                    <span class="hero-title-line"><span>German Wind Energy</span></span>
-                    <span class="hero-title-line"><span>Complete Project</span></span>
-                    <span class="hero-title-line"><span class="hero-highlight">Documentation</span></span>
+                    <span class="line">Complete</span>
+                    <span class="line">Project</span>
+                    <span class="line highlight">Documentation</span>
                 </h1>
-                <p class="hero-subtitle">
-                    End-to-end data science project for day-ahead wind power generation forecasting. Complete documentation of all notebooks, methodologies, data processing steps, and model implementations.
-                </p>
-                <div class="hero-cta">
-                    <a href="#overview" class="cta-primary">
+                <div class="hero-description">
+                    <p>End-to-end data science project for day-ahead wind power generation forecasting. Complete documentation of all notebooks, methodologies, data processing steps, and model implementations.</p>
+                </div>
+                <div class="hero-actions">
+                    <a href="#overview" class="btn-primary">
                         <span>Start Reading</span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 5v14M5 12l7 7 7-7"/>
+                        </svg>
+                    </a>
+                    <a href="https://code.ovgu.de/uvam02in/dswp-energy/" target="_blank" class="btn-secondary">
+                        <span>View Code</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
                         </svg>
                     </a>
                 </div>
             </div>
-            <div class="hero-metrics">
-                <div class="metric-card">
-                    <div class="metric-number">6</div>
-                    <div class="metric-label">Notebooks</div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Notebooks</div>
+                    <div class="stat-line"></div>
                 </div>
-                <div class="metric-card">
-                    <div class="metric-number">40,801</div>
-                    <div class="metric-label">Wind Farms</div>
+                <div class="stat-card">
+                    <div class="stat-number">40,801</div>
+                    <div class="stat-label">Wind Farms</div>
+                    <div class="stat-line"></div>
                 </div>
-                <div class="metric-card">
-                    <div class="metric-number">52,608</div>
-                    <div class="metric-label">Data Points</div>
+                <div class="stat-card">
+                    <div class="stat-number">52,608</div>
+                    <div class="stat-label">Data Points</div>
+                    <div class="stat-line"></div>
                 </div>
-                <div class="metric-card">
-                    <div class="metric-number">5 Years</div>
-                    <div class="metric-label">Time Span</div>
+                <div class="stat-card">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Years</div>
+                    <div class="stat-line"></div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <section id="overview" class="section section-overview">
+        <div class="section-border"></div>
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2 class="section-title">Complete Analysis Pipeline</h2>
+                <p class="section-subtitle">From raw data collection to advanced machine learning modeling</p>
+            </div>
+            <div class="overview-grid">
+                <div class="overview-card">
+                    <div class="card-icon">▶</div>
+                    <h3>1. Wind Farm Data</h3>
+                    <p>Process German wind registry data</p>
+                    <span class="step-file">Wind_Farm_DE_notebook.ipynb</span>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">◈</div>
+                    <h3>2. Weather Data</h3>
+                    <p>Extract ERA5 reanalysis data</p>
+                    <span class="step-file">weather_notebook_finale.ipynb</span>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">⬡</div>
+                    <h3>3. Main Analysis & EDA</h3>
+                    <p>Clean, merge, visualize data</p>
+                    <span class="step-file">DSWP_main_notebook_finale.ipynb</span>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">◉</div>
+                    <h3>4. Feature Engineering</h3>
+                    <p>Create advanced features</p>
+                    <span class="step-file">feature_engg_selection.ipynb</span>
+                </div>
+                <div class="overview-card">
+                    <div class="card-icon">◈</div>
+                    <h3>5. LSTM Modeling</h3>
+                    <p>Train deep learning model</p>
+                    <span class="step-file">LSTM.ipynb</span>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="overview" class="section">
+    <section id="data-collection" class="section">
         <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-overline">Project Overview</span>
-                <h2 class="section-title"><span>Complete Analysis Pipeline</span></h2>
-                <p class="section-description">
-                    This project implements a comprehensive data science pipeline for forecasting wind energy generation across Germany's four Transmission System Operator (TSO) zones. The workflow spans from raw data collection through advanced machine learning modeling.
-                </p>
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Data Sources</h2>
+                <p class="section-subtitle">Open data foundation ensuring transparency and reproducibility</p>
             </div>
 
-            <div class="pipeline-diagram scroll-reveal">
-                <h3>Project Pipeline</h3>
-                <div class="pipeline-flow">
-                    <div class="pipeline-step step-1">
-                        <div class="step-number">01</div>
-                        <div class="step-content">
-                            <h4>Wind Farm Data</h4>
-                            <p>Process German wind registry data</p>
-                            <span class="step-file">Wind_Farm_DE_notebook.ipynb</span>
-                        </div>
+            <div class="data-sources">
+                <div class="source-block">
+                    <div class="source-header">
+                        <span class="source-number">01</span>
+                        <h3>Open Power System Data</h3>
                     </div>
-                    <div class="pipeline-arrow">→</div>
-                    <div class="pipeline-step step-2">
-                        <div class="step-number">02</div>
-                        <div class="step-content">
-                            <h4>Weather Data</h4>
-                            <p>Extract ERA5 reanalysis data</p>
-                            <span class="step-file">weather_notebook_finale.ipynb</span>
-                        </div>
-                    </div>
-                    <div class="pipeline-arrow">→</div>
-                    <div class="pipeline-step step-3">
-                        <div class="step-number">03</div>
-                        <div class="step-content">
-                            <h4>Main Analysis & EDA</h4>
-                            <p>Clean, merge, visualize data</p>
-                            <span class="step-file">DSWP_main_notebook_finale.ipynb</span>
-                        </div>
-                    </div>
-                    <div class="pipeline-arrow">→</div>
-                    <div class="pipeline-step step-4">
-                        <div class="step-number">04</div>
-                        <div class="step-content">
-                            <h4>Feature Engineering</h4>
-                            <p>Create advanced features</p>
-                            <span class="step-file">feature_engg_selection.ipynb</span>
-                        </div>
-                    </div>
-                    <div class="pipeline-arrow">→</div>
-                    <div class="pipeline-step step-5">
-                        <div class="step-number">05</div>
-                        <div class="step-content">
-                            <h4>LSTM Modeling</h4>
-                            <p>Train deep learning model</p>
-                            <span class="step-file">LSTM.ipynb</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="data-sources" class="section">
-        <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-overline">Data Sources</span>
-                <h2 class="section-title"><span>Open Data Foundation</span></h2>
-                <p class="section-description">
-                    All data sources used in this project are publicly available from trusted open data repositories, ensuring complete transparency and reproducibility of the analysis.
-                </p>
-            </div>
-
-            <div class="data-sources-grid stagger-container scroll-reveal">
-                <div class="data-source-card">
-                    <div class="data-source-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M12 2L2 7l10 5 10-5 10-5M2 17l10 5 10-5"/>
-                        </svg>
-                    </div>
-                    <h3>Open Power System Data</h3>
-                    <p class="data-source-url">https://open-power-system-data.org/</p>
-                    <div class="data-source-details">
+                    <div class="source-body">
+                        <p class="source-url">https://open-power-system-data.org/</p>
                         <ul class="feature-list">
                             <li><strong>File:</strong> time_series.csv</li>
                             <li><strong>Period:</strong> 2015-2020</li>
@@ -162,20 +165,19 @@
                             <li><strong>Contents:</strong> Load, wind generation, solar generation, capacity data</li>
                             <li><strong>Coverage:</strong> Germany and individual TSO zones</li>
                         </ul>
+                        <div class="source-meta">
+                            <span class="source-badge">Primary Dataset</span>
+                        </div>
                     </div>
-                    <div class="data-source-badge">Primary Dataset</div>
                 </div>
 
-                <div class="data-source-card">
-                    <div class="data-source-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M12 2a10 10 0 1 0 20 10"/>
-                        </svg>
+                <div class="source-block">
+                    <div class="source-header">
+                        <span class="source-number">02</span>
+                        <h3>German Wind Registry</h3>
                     </div>
-                    <h3>German Wind Registry</h3>
-                    <p class="data-source-url">EinheitenWind.xml (Official Government)</p>
-                    <div class="data-source-details">
+                    <div class="source-body">
+                        <p class="source-url">EinheitenWind.xml (Official Government)</p>
                         <ul class="feature-list">
                             <li><strong>Total Wind Farms:</strong> 40,801</li>
                             <li><strong>GPS Coordinates:</strong> 39,594 with precise locations</li>
@@ -183,19 +185,19 @@
                             <li><strong>Catalog Files:</strong> Katalogkategorien.xml, Katalogwerte.xml</li>
                             <li><strong>Purpose:</strong> Map farms to TSO zones</li>
                         </ul>
+                        <div class="source-meta">
+                            <span class="source-badge">Wind Farm Data</span>
+                        </div>
                     </div>
-                    <div class="data-source-badge">Wind Farm Data</div>
                 </div>
 
-                <div class="data-source-card">
-                    <div class="data-source-icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 10h-1.26A8 8 0 0 0 9 20h9a5 5 0 0 10-10"/>
-                        </svg>
+                <div class="source-block">
+                    <div class="source-header">
+                        <span class="source-number">03</span>
+                        <h3>Copernicus Climate Data Store</h3>
                     </div>
-                    <h3>Copernicus Climate Data Store</h3>
-                    <p class="data-source-url">ERA5 Reanalysis Dataset</p>
-                    <div class="data-source-details">
+                    <div class="source-body">
+                        <p class="source-url">ERA5 Reanalysis Dataset</p>
                         <ul class="feature-list">
                             <li><strong>Provider:</strong> Copernicus Climate Change Service</li>
                             <li><strong>Resolution:</strong> 0.25° × 0.25° gridded data</li>
@@ -203,8 +205,10 @@
                             <li><strong>Altitude:</strong> 2m temperature, 100m wind</li>
                             <li><strong>Download:</strong> 6-month chunks via CDS API</li>
                         </ul>
+                        <div class="source-meta">
+                            <span class="source-badge">Weather Data</span>
+                        </div>
                     </div>
-                    <div class="data-source-badge">Weather Data</div>
                 </div>
             </div>
         </div>
@@ -212,67 +216,47 @@
 
     <section id="wind-farm-data" class="section">
         <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-overline">Notebook 1</span>
-                <h2 class="section-title"><span>Wind Farm Data Processing</span></h2>
-                <p class="section-description">
-                    <code>Wind_Farm_DE_notebook.ipynb</code> - Detailed processing of German wind farm registry data to extract coordinates, power capacity, and TSO zone assignments.
-                </p>
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2 class="section-title">Wind Farm Data Processing</h2>
+                <p class="section-subtitle">Wind_Farm_DE_notebook.ipynb</p>
             </div>
 
-            <div class="notebook-objective scroll-reveal">
+            <div class="notebook-objective">
                 <h3>Primary Objective</h3>
                 <p>Extract coordinates and power capacity of operational wind farms and assign them to their respective Transmission System Operator (TSO) control areas.</p>
             </div>
 
-            <div class="steps-breakdown scroll-reveal">
-                <h3>Detailed Processing Steps</h3>
-
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">1.0</span>
-                        Data Loading and Initial Cleaning
-                    </div>
+            <div class="processing-steps">
+                <div class="step-item">
+                    <span class="step-marker">1.0</span>
                     <div class="step-content">
-                        <p>The notebook begins by loading three XML files from the German wind energy registry:</p>
+                        <h4>Data Loading and Initial Cleaning</h4>
+                        <p>Load three XML files from German wind energy registry:</p>
                         <div class="code-snippet">
                             <pre>EinheitenWind.xml         # Main wind farm dataset
 Katalogkategorien.xml       # Category catalog
 Katalogwerte.xml          # Value catalog</pre>
                         </div>
                         <ul class="feature-list">
-                            <li><strong>Merge Process:</strong> Catalog files merged to create a lookup table</li>
+                            <li><strong>Merge Process:</strong> Catalog files merged to create lookup table</li>
                             <li><strong>ID Replacement:</strong> Cryptic IDs replaced with human-readable values</li>
-                            <li><strong>Example:</strong> State IDs mapped to state names (e.g., "01" → "Schleswig-Holstein")</li>
-                            <li><strong>Column Cleanup:</strong> Irrelevant columns dropped to simplify dataset</li>
+                            <li><strong>Example:</strong> State IDs mapped to names ("01" → "Schleswig-Holstein")</li>
+                            <li><strong>Column Cleanup:</strong> Irrelevant columns dropped</li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">2.0</span>
-                        TSO and Location Mapping
-                    </div>
+                <div class="step-item">
+                    <span class="step-marker">2.0</span>
                     <div class="step-content">
-                        <p>Each wind farm is mapped to one of four major German TSOs based on its Bundesland (state):</p>
+                        <h4>TSO and Location Mapping</h4>
+                        <p>Each wind farm mapped to one of four major German TSOs based on Bundesland (state):</p>
                         <div class="tso-grid">
-                            <div class="tso-item">
-                                <span class="tso-name">50Hertz</span>
-                                <span class="tso-region">North & East Germany</span>
-                            </div>
-                            <div class="tso-item">
-                                <span class="tso-name">Amprion</span>
-                                <span class="tso-region">West & Southwest</span>
-                            </div>
-                            <div class="tso-item">
-                                <span class="tso-name">TenneT</span>
-                                <span class="tso-region">North & South Germany</span>
-                            </div>
-                            <div class="tso-item">
-                                <span class="tso-name">TransnetBW</span>
-                                <span class="tso-region">Baden-Württemberg</span>
-                            </div>
+                            <div class="tso-item"><span class="tso-name">50Hertz</span><span class="tso-region">North & East Germany</span></div>
+                            <div class="tso-item"><span class="tso-name">Amprion</span><span class="tso-region">West & Southwest</span></div>
+                            <div class="tso-item"><span class="tso-name">TenneT</span><span class="tso-region">North & South Germany</span></div>
+                            <div class="tso-item"><span class="tso-name">TransnetBW</span><span class="tso-region">Baden-Württemberg</span></div>
                         </div>
                         <div class="special-case">
                             <strong>Special Case:</strong> Offshore wind farms handled separately, assigned to correct TSO based on North Sea or Baltic Sea location.
@@ -280,13 +264,11 @@ Katalogwerte.xml          # Value catalog</pre>
                     </div>
                 </div>
 
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">3.0</span>
-                        Filtering for Operational Wind Farms
-                    </div>
+                <div class="step-item">
+                    <span class="step-marker">3.0</span>
                     <div class="step-content">
-                        <p>Data filtered to create separate DataFrames for each TSO. Within each TSO's dataset, wind farms are filtered to include only those operational from January 1, 2015 to January 31, 2020.</p>
+                        <h4>Filtering for Operational Wind Farms</h4>
+                        <p>Filter to create separate DataFrames for each TSO. Within each TSO's dataset, filter to include only farms operational from January 1, 2015 to January 31, 2020.</p>
                         <ul class="feature-list">
                             <li><strong>EinheitBetriebsstatus:</strong> Checked operational status</li>
                             <li><strong>Inbetriebnahmedatum:</strong> Commissioning date filter</li>
@@ -296,13 +278,11 @@ Katalogwerte.xml          # Value catalog</pre>
                     </div>
                 </div>
 
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">4.0</span>
-                        Final Data Preparation and Export
-                    </div>
+                <div class="step-item">
+                    <span class="step-marker">4.0</span>
                     <div class="step-content">
-                        <p>For each TSO's DataFrame, relevant columns selected and missing data handled:</p>
+                        <h4>Final Data Preparation and Export</h4>
+                        <p>For each TSO's DataFrame, select relevant columns and handle missing data:</p>
                         <ul class="feature-list">
                             <li><strong>Selected Columns:</strong> Unique identifier, latitude, longitude, gross power, net power</li>
                             <li><strong>Quality Control:</strong> Rows with missing latitude/longitude dropped</li>
@@ -318,9 +298,9 @@ TransnetBW_coordinates.csv</pre>
                 </div>
             </div>
 
-            <div class="data-section scroll-reveal">
+            <div class="chart-section">
                 <h3>Wind Farms Distribution by TSO Zone</h3>
-                <div class="chart-container">
+                <div class="chart-wrapper">
                     <canvas id="tsoChart"></canvas>
                 </div>
             </div>
@@ -329,29 +309,23 @@ TransnetBW_coordinates.csv</pre>
 
     <section id="weather-data" class="section">
         <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-overline">Notebook 2</span>
-                <h2 class="section-title"><span>Weather Data Processing</span></h2>
-                <p class="section-description">
-                    <code>weather_notebook_finale.ipynb</code> - Processing of ERA5 reanalysis data from Copernicus Climate Data Store to create TSO-specific weather features.
-                </p>
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2 class="section-title">Weather Data Processing</h2>
+                <p class="section-subtitle">weather_notebook_finale.ipynb</p>
             </div>
 
-            <div class="notebook-objective scroll-reveal">
+            <div class="notebook-objective">
                 <h3>Primary Objective</h3>
                 <p>Compute a single, representative time series of weather conditions for each TSO control area by calculating capacity-weighted averages of weather variables across all wind farms in that region.</p>
             </div>
 
-            <div class="steps-breakdown scroll-reveal">
-                <h3>Detailed Processing Steps</h3>
-
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">1.0</span>
-                        Setup & Dependencies
-                    </div>
+            <div class="processing-steps">
+                <div class="step-item">
+                    <span class="step-marker">1.0</span>
                     <div class="step-content">
-                        <p>Installation of necessary Python libraries for data manipulation and scientific computing:</p>
+                        <h4>Setup & Dependencies</h4>
+                        <p>Installation of necessary Python libraries:</p>
                         <div class="code-snippet">
                             <pre>cdsapi     # Copernicus Data Store API client
 xarray      # Multi-dimensional array processing
@@ -361,12 +335,10 @@ pandas       # Data analysis and manipulation</pre>
                     </div>
                 </div>
 
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">2.0</span>
-                        Loading and Inspecting Data
-                    </div>
+                <div class="step-item">
+                    <span class="step-marker">2.0</span>
                     <div class="step-content">
+                        <h4>Loading and Inspecting Data</h4>
                         <p>6-month chunk of weather data loaded from .nc file into xarray Dataset:</p>
                         <div class="code-snippet">
                             <pre>Data Format: NetCDF (.nc)
@@ -377,16 +349,14 @@ Variables extracted:
   - u100   : East-West wind component at 100m
   - v100   : North-South wind component at 100m</pre>
                         </div>
-                        <p><strong>Coordinate Data:</strong> Wind farm coordinate CSV (e.g., TenneT_coordinates.csv) loaded containing precise latitude, longitude, and power capacity (Nettonennleistung) for each farm.</p>
+                        <p><strong>Coordinate Data:</strong> Wind farm coordinate CSV loaded containing precise latitude, longitude, and power capacity for each farm.</p>
                     </div>
                 </div>
 
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">3.0</span>
-                        Extracting Weather for Wind Farm Locations
-                    </div>
+                <div class="step-item">
+                    <span class="step-marker">3.0</span>
                     <div class="step-content">
+                        <h4>Extracting Weather for Wind Farm Locations</h4>
                         <p>For each wind farm in the TSO's coordinate file:</p>
                         <ul class="feature-list">
                             <li>Find nearest corresponding grid point in ERA5 weather dataset</li>
@@ -402,26 +372,20 @@ for farm in wind_farms:
                     </div>
                 </div>
 
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">4.0</span>
-                        Calculating Wind Speed and Power-Weighted Averages
-                    </div>
+                <div class="step-item">
+                    <span class="step-marker">4.0</span>
                     <div class="step-content">
+                        <h4>Calculating Wind Speed and Power-Weighted Averages</h4>
                         <p><strong>Wind Speed Calculation:</strong> U (west-east) and V (south-north) components used to calculate total wind speed:</p>
                         <div class="formula-block">
-                            <div class="formula">
-                                <strong>Wind Speed = √(u100² + v100²)</strong>
-                            </div>
+                            <div class="formula"><strong>Wind Speed = √(u100² + v100²)</strong></div>
                         </div>
                         <p><strong>Wind Direction:</strong> Calculated from arctan2(v100, u100) in degrees</p>
                         <p><strong>Capacity-Weighted Average:</strong> For each hour, average weather conditions across all wind farms in TSO, weighting each farm's contribution by its power capacity:</p>
                         <div class="formula-block">
-                            <div class="formula">
-                                <strong>Weighted Average = Σ(weather_i × capacity_i) / Σcapacity_i</strong>
-                            </div>
+                            <div class="formula"><strong>Weighted Average = Σ(weather_i × capacity_i) / Σcapacity_i</strong></div>
                         </div>
-                        <p>This ensures larger wind farms have greater influence on final aggregated weather signal, creating a more representative time series for the entire control area.</p>
+                        <p>This ensures larger wind farms have greater influence on final aggregated weather signal.</p>
                     </div>
                 </div>
             </div>
@@ -430,15 +394,13 @@ for farm in wind_farms:
 
     <section id="main-analysis" class="section">
         <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-overline">Notebook 3</span>
-                <h2 class="section-title"><span>Main Analysis & EDA</span></h2>
-                <p class="section-description">
-                    <code>DSWP_main_notebook_finale.ipynb</code> - Comprehensive data cleaning, exploratory analysis, and visualization to understand wind energy generation patterns.
-                </p>
+            <div class="section-header">
+                <span class="section-number">05</span>
+                <h2 class="section-title">Main Analysis & EDA</h2>
+                <p class="section-subtitle">DSWP_main_notebook_finale.ipynb</p>
             </div>
 
-            <div class="notebook-objective scroll-reveal">
+            <div class="notebook-objective">
                 <h3>Primary Objectives</h3>
                 <ul class="feature-list">
                     <li>Clean and prepare final dataset from merged sources</li>
@@ -448,135 +410,82 @@ for farm in wind_farms:
                 </ul>
             </div>
 
-            <div class="steps-breakdown scroll-reveal">
+            <div class="analysis-block">
                 <h3>Detailed Processing Steps</h3>
-
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">1.0</span>
-                        Data Loading and Integration
-                    </div>
-                    <div class="step-content">
-                        <p><strong>Primary Dataset:</strong> time_series.csv downloaded from open-power-system-data.org containing hourly energy data for Germany and individual TSO zones (load, wind generation, solar generation, etc.) for 2015-2020.</p>
-                        <p><strong>Weather Data:</strong> Four TSO-specific, capacity-weighted weather datasets created by weather_notebook_finale.ipynb simultaneously loaded.</p>
-                        <p><strong>Merging Process:</strong> Individual weather datasets merged with main energy time series. Each weather variable prefixed with corresponding TSO name:</p>
-                        <div class="code-snippet">
-                            <pre>50Hertz_wind_speed_100, 50Hertz_t2m, 50Hertz_sp
+                
+                <div class="pipeline-items">
+                    <div class="pipeline-item">
+                        <span class="pipeline-tag">1.0</span>
+                        <div>
+                            <h4>Data Loading and Integration</h4>
+                            <p><strong>Primary Dataset:</strong> time_series.csv with hourly energy data for Germany and individual TSO zones (load, wind generation, solar generation, etc.) for 2015-2020.</p>
+                            <p><strong>Weather Data:</strong> Four TSO-specific, capacity-weighted weather datasets simultaneously loaded.</p>
+                            <p><strong>Merging Process:</strong> Individual weather datasets merged with main energy time series. Each weather variable prefixed with corresponding TSO name:</p>
+                            <div class="code-snippet">
+                                <pre>50Hertz_wind_speed_100, 50Hertz_t2m, 50Hertz_sp
 Amprion_wind_speed_100, Amprion_t2m, Amprion_sp
 TenneT_wind_speed_100, TenneT_t2m, TenneT_sp
 TransnetBW_wind_speed_100, TransnetBW_t2m, TransnetBW_sp</pre>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">2.0</span>
-                        Data Cleaning and Imputation
-                    </div>
-                    <div class="step-content">
-                        <h4>Feature Selection</h4>
-                        <p>Dropped columns not relevant to German energy grid analysis:</p>
-                        <ul class="feature-list">
-                            <li>Luxembourg data (DE_LU_*) removed</li>
-                            <li>All solar-related features removed to focus on wind energy</li>
-                        </ul>
-
-                        <h4>Handling Missing Values</h4>
-                        <div class="substep">
-                            <h5>Time-based Interpolation</h5>
-                            <p>For features like load forecasts where data might be missing for specific periods, time-based interpolation estimates missing values based on data points before and after the gap.</p>
-                        </div>
-                        <div class="substep">
-                            <h5>Capacity Imputation</h5>
-                            <p>Wind capacity data missing for 2020. Addressed by loading detailed wind_farms_data_DE.csv and creating functions to calculate cumulative installed wind capacity (onshore, offshore, and total) at any given point in time, then programmatically filling missing 2020 values.</p>
-                        </div>
-                        <div class="substep">
-                            <h5>Generation and Profile Imputation</h5>
-                            <p>Missing wind generation data filled using combination of time-based interpolation and forward/backward fill methods. The wind profile (ratio of actual generation to capacity) then recalculated for these imputed values.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">3.0</span>
-                        Exploratory Data Analysis & Visualization
-                    </div>
-                    <div class="step-content">
-                        <h4>Power Curve Analysis</h4>
-                        <p>Scatter plots of wind speed versus actual wind generation visualize the "power curve" of each region, showing how generation increases with wind speed and at what point it reaches peak capacity.</p>
-                        <div class="eda-insight">
-                            <strong>Findings:</strong> On average, wind turbines start producing power slowly around 1.5-2 m/s, achieving maximum generation around 13 m/s. After 15 m/s, generation starts to dip from peak.
-                        </div>
-
-                        <h4>Wind Direction Analysis</h4>
-                        <p>Polar plots created for each TSO to illustrate average power generation from different compass directions, clearly identifying most dominant and productive wind directions.</p>
-
-                        <h4>Efficiency Analysis</h4>
-                        <p>Overall wind capacity factor (actual generation divided by installed capacity) calculated and plotted over time to assess efficiency of Germany's wind infrastructure from 2015-2020. Average capacity factor: <strong>27.4%</strong>.</p>
-
-                        <h4>Onshore vs. Offshore Comparison</h4>
-                        <p>Weekly average generation plotted from onshore and offshore wind farms to compare performance and variability. Offshore farms provide more consistent power with higher capacity factors.</p>
-
-                        <h4>TSO Contribution</h4>
-                        <p>Time-series plot compares monthly average generation of four TSOs:</p>
-                        <div class="tso-stats">
-                            <div class="tso-stat">
-                                <strong>TenneT:</strong> 16,000 MW peak (North & South Germany)
-                            </div>
-                            <div class="tso-stat">
-                                <strong>50Hertz:</strong> 15,000 MW peak (North & East Germany)
-                            </div>
-                            <div class="tso-stat">
-                                <strong>Amprion:</strong> 9,500 MW peak (West & Southwest)
-                            </div>
-                            <div class="tso-stat">
-                                <strong>TransnetBW:</strong> 1,500 MW peak (Low-production zone)
                             </div>
                         </div>
-
-                        <h4>Seasonal Patterns</h4>
-                        <p>Boxplots show distribution of wind generation by month and season, clearly illustrating seasonal trend of higher generation in winter months (DJF) and lower generation in summer (JJA) due to meteorological patterns.</p>
-
-                        <h4>Growth Analysis</h4>
-                        <p>Bar chart shows total annual wind energy generation from 2015-2020, quantifying growth of wind power in Germany over this period.</p>
                     </div>
-                </div>
 
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">4.0</span>
-                        Final Export
+                    <div class="pipeline-item">
+                        <span class="pipeline-tag">2.0</span>
+                        <div>
+                            <h4>Data Cleaning and Imputation</h4>
+                            <p><strong>Feature Selection:</strong> Dropped Luxembourg data (DE_LU_*) and all solar-related features to focus on wind energy.</p>
+                            <p><strong>Time-based Interpolation:</strong> For features like load forecasts where data might be missing, time-based interpolation estimates missing values.</p>
+                            <p><strong>Capacity Imputation:</strong> Wind capacity data missing for 2020. Addressed by loading detailed wind_farms_data_DE.csv and calculating cumulative installed wind capacity at any given point in time.</p>
+                            <p><strong>Generation Imputation:</strong> Missing wind generation data filled using combination of time-based interpolation and forward/backward fill methods.</p>
+                        </div>
                     </div>
-                    <div class="step-content">
-                        <p>After all cleaning, merging, and imputation steps, final fully prepared dataset saved as <strong>final_cleaned_dataset.csv</strong>, ready for advanced modeling.</p>
+
+                    <div class="pipeline-item">
+                        <span class="pipeline-tag">3.0</span>
+                        <div>
+                            <h4>Exploratory Data Analysis & Visualization</h4>
+                            <p><strong>Power Curve Analysis:</strong> Scatter plots of wind speed versus actual wind generation visualize the "power curve." On average, wind turbines start producing power around 1.5-2 m/s, achieving maximum generation around 13 m/s. After 15 m/s, generation starts to dip from peak.</p>
+                            <p><strong>Wind Direction Analysis:</strong> Polar plots created for each TSO to illustrate average power generation from different compass directions.</p>
+                            <p><strong>Efficiency Analysis:</strong> Overall wind capacity factor (actual generation divided by installed capacity) calculated and plotted over time. Average capacity factor: <strong>27.4%</strong>.</p>
+                            <p><strong>Onshore vs. Offshore:</strong> Weekly average generation plotted from onshore and offshore wind farms. Offshore farms provide more consistent power with higher capacity factors.</p>
+                            <p><strong>TSO Contribution:</strong> TenneT: 16,000 MW peak | 50Hertz: 15,000 MW peak | Amprion: 9,500 MW peak | TransnetBW: 1,500 MW peak</p>
+                            <p><strong>Seasonal Patterns:</strong> Boxplots show higher generation in winter months (DJF) and lower generation in summer (JJA) due to meteorological patterns.</p>
+                        </div>
+                    </div>
+
+                    <div class="pipeline-item">
+                        <span class="pipeline-tag">4.0</span>
+                        <div>
+                            <h4>Final Export</h4>
+                            <p>After all cleaning, merging, and imputation steps, final fully prepared dataset saved as <strong>final_cleaned_dataset.csv</strong>, ready for advanced modeling.</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="eda-insights-grid stagger-container scroll-reveal">
-                <div class="eda-insight-card">
+            <div class="eda-grid">
+                <div class="eda-card">
                     <h4>Power Curve Behavior</h4>
                     <p>Wind turbines initiate generation at 1.5-2 m/s cut-in speed, achieve maximum output near 13 m/s, showing optimal efficiency within specific velocity ranges.</p>
                 </div>
-                <div class="eda-insight-card">
+                <div class="eda-card">
                     <h4>Regional Dominance</h4>
                     <p>Northern zones (TenneT, 50Hertz) dominate with ~16,000 MW peak capacities each, leveraging favorable coastal wind conditions.</p>
                 </div>
-                <div class="eda-insight-card">
+                <div class="eda-card">
                     <h4>Seasonal Variations</h4>
                     <p>Winter months peak dramatically (DJF) reaching optimal production levels, while summer (JJA) experiences reduced output due to stable atmospheric conditions.</p>
                 </div>
-                <div class="eda-insight-card">
+                <div class="eda-card">
                     <h4>Capacity Factor</h4>
                     <p>Germany operates at 27.4% average capacity factor, reflecting intermittent nature of wind resources while maintaining strong overall energy contribution.</p>
                 </div>
             </div>
 
-            <div class="data-section scroll-reveal">
+            <div class="chart-section">
                 <h3>Wind Energy Growth Trajectory (2015-2020)</h3>
-                <div class="chart-container">
+                <div class="chart-wrapper">
                     <canvas id="growthChart"></canvas>
                 </div>
             </div>
@@ -585,313 +494,216 @@ TransnetBW_wind_speed_100, TransnetBW_t2m, TransnetBW_sp</pre>
 
     <section id="feature-engineering" class="section">
         <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-overline">Notebook 4</span>
-                <h2 class="section-title"><span>Feature Engineering</span></h2>
-                <p class="section-description">
-                    <code>feature_engg_selection.ipynb</code> - Advanced feature creation to capture temporal patterns, physical relationships, and lag dependencies for improved model performance.
-                </p>
+            <div class="section-header">
+                <span class="section-number">06</span>
+                <h2 class="section-title">Feature Engineering</h2>
+                <p class="section-subtitle">feature_engg_selection.ipynb</p>
             </div>
 
-            <div class="notebook-objective scroll-reveal">
+            <div class="notebook-objective">
                 <h3>Primary Objective</h3>
                 <p>Select and create features which help the model predict better by transforming raw data into meaningful predictors.</p>
             </div>
 
-            <div class="steps-breakdown scroll-reveal">
-                <h3>Feature Categories Created</h3>
-
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">1.0</span>
-                        Cyclical Time Features
+            <div class="feature-categories">
+                <div class="feature-block">
+                    <h3>Cyclical Time Features</h3>
+                    <p class="feature-desc"><strong>Problem:</strong> Standard numerical representations of time (0-23 for hours, 1-12 for months) don't represent continuity of cycles. Numerically, distance between hour 23 (11 PM) and hour 0 (Midnight) is 23 units, even though they're only 1 hour apart.</p>
+                    <p class="feature-desc"><strong>Solution:</strong> Transform time features into Sine and Cosine components:</p>
+                    <div class="formula-grid">
+                        <div class="formula">hour_sin = sin(2π × hour / 24)</div>
+                        <div class="formula">hour_cos = cos(2π × hour / 24)</div>
+                        <div class="formula">month_sin = sin(2π × month / 12)</div>
+                        <div class="formula">month_cos = cos(2π × month / 12)</div>
                     </div>
-                    <div class="step-content">
-                        <p><strong>Problem:</strong> Standard numerical representations of time (0-23 for hours, 1-12 for months) don't represent continuity of cycles. Numerically, distance between hour 23 (11 PM) and hour 0 (Midnight) is 23 units, even though they're only 1 hour apart.</p>
-                        <p><strong>Solution:</strong> Transform time features into Sine and Cosine components:</p>
-                        <div class="formula-block">
-                            <div class="formula">hour_sin = sin(2π × hour / 24)</div>
-                            <div class="formula">hour_cos = cos(2π × hour / 24)</div>
-                            <div class="formula">month_sin = sin(2π × month / 12)</div>
-                            <div class="formula">month_cos = cos(2π × month / 12)</div>
+                    <p class="feature-desc">This preserves cyclical continuity where hour 23 and hour 0 are correctly close to each other in feature space.</p>
+                </div>
+
+                <div class="feature-block">
+                    <h3>Physical Wind Features</h3>
+                    <p class="feature-desc">Create physics-based features directly related to wind power generation:</p>
+                    <ul class="feature-list">
+                        <li><strong>wind_potential:</strong> Cube of wind speed (wind_speed³) - proportional to kinetic energy</li>
+                        <li><strong>air_density:</strong> Calculated from surface pressure and temperature</li>
+                        <li><strong>wind_power:</strong> 0.5 × air_density × wind_potential</li>
+                    </ul>
+                    <div class="formula-grid">
+                        <div class="formula">air_density = (sp × 100) / (287.05 × (t2m + 273.15))</div>
+                        <div class="formula">wind_power = 0.5 × air_density × wind_speed³</div>
+                    </div>
+                </div>
+
+                <div class="feature-block">
+                    <h3>Lag Features</h3>
+                    <p class="feature-desc"><strong>Principle:</strong> In time-series forecasting, the most recent past is often the strongest indicator of the immediate future. Lag features shift historical values forward in time.</p>
+                    <div class="lag-grid">
+                        <div class="lag-item">
+                            <span class="lag-label">gen_lag_1h</span>
+                            <span>Generation 1 hour ago - captures short-term momentum</span>
                         </div>
-                        <p>This preserves cyclical continuity where hour 23 and hour 0 are correctly close to each other in feature space.</p>
-                    </div>
-                </div>
-
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">2.0</span>
-                        Physical Wind Features
-                    </div>
-                    <div class="step-content">
-                        <p>Create physics-based features directly related to wind power generation:</p>
-                        <ul class="feature-list">
-                            <li><strong>wind_potential:</strong> Cube of wind speed (wind_speed³) - proportional to kinetic energy</li>
-                            <li><strong>air_density:</strong> Calculated from surface pressure and temperature</li>
-                        </ul>
-                        <div class="formula-block">
-                            <div class="formula">air_density = (sp × 100) / (287.05 × (t2m + 273.15))</div>
+                        <div class="lag-item">
+                            <span class="lag-label">gen_lag_2h</span>
+                            <span>Generation 2 hours ago - captures short-term trend</span>
                         </div>
-                        <ul class="feature-list">
-                            <li><strong>wind_power:</strong> 0.5 × air_density × wind_potential</li>
-                        </ul>
-                        <div class="formula-block">
-                            <div class="formula">wind_power = 0.5 × air_density × wind_speed³</div>
+                        <div class="lag-item">
+                            <span class="lag-label">gen_lag_24h</span>
+                            <span>Generation 24 hours ago - captures daily patterns</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">3.0</span>
-                        Lag Features
-                    </div>
-                    <div class="step-content">
-                        <p><strong>Principle:</strong> In time-series forecasting, the most recent past is often the strongest indicator of the immediate future. Lag features shift historical values forward in time to be used as input features for the current time step.</p>
-                        <ul class="feature-list">
-                            <li><strong>gen_lag_1h:</strong> Generation 1 hour ago - captures short-term momentum</li>
-                            <li><strong>gen_lag_2h:</strong> Generation 2 hours ago - captures short-term trend</li>
-                            <li><strong>gen_lag_24h:</strong> Generation 24 hours ago - captures daily patterns</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">4.0</span>
-                        Feature Importance Analysis
-                    </div>
-                    <div class="step-content">
-                        <h4>Key Findings from Correlation Analysis:</h4>
-                        <ul class="feature-list">
-                            <li><strong>High Positive Correlation:</strong> Onshore/Offshore generation and Wind Speed exhibit highest positive correlations with total power output. This confirms wind velocity as primary driver of energy production.</li>
-                            <li><strong>Negative Correlation:</strong> Temperature and Surface Pressure show negative correlation.</li>
-                        </ul>
-                        <h4>Air Density Impact:</h4>
-                        <p>Cold air is denser than warm air. Denser air carries more "mass," allowing it to exert greater force on turbine blades at a given speed. Consequently, as Temperature decreases, Air Density increases, leading to higher Power Generation.</p>
-                        <h4>Seasonality:</h4>
-                        <p>Strong seasonal dependency observed. In Germany, winter months combine lower temperatures (higher density) with more frequent low-pressure systems (higher wind speeds), resulting in peak generation periods.</p>
-                    </div>
-                </div>
-
-                <div class="step-block">
-                    <div class="step-title">
-                        <span class="step-num">5.0</span>
-                        Feature Selection
-                    </div>
-                    <div class="step-content">
-                        <p><strong>Conclusion from Heatmap Analysis:</strong> To reduce model complexity and avoid "curse of dimensionality," features with near-zero variance or those outside immediate geographic control area can be excluded.</p>
-                        <p><strong>However:</strong> Meteorologically significant features like Temperature were retained despite lower linear correlation due to their known non-linear impact on air density and turbine efficiency.</p>
-                    </div>
+                <div class="feature-block">
+                    <h3>Feature Importance Analysis</h3>
+                    <p class="feature-desc"><strong>Key Findings from Correlation Analysis:</strong></p>
+                    <ul class="feature-list">
+                        <li><strong>High Positive Correlation:</strong> Onshore/Offshore generation and Wind Speed exhibit highest positive correlations with total power output.</li>
+                        <li><strong>Negative Correlation:</strong> Temperature and Surface Pressure show negative correlation.</li>
+                    </ul>
+                    <p class="feature-desc"><strong>Air Density Impact:</strong> Cold air is denser than warm air. Denser air carries more "mass," allowing it to exert greater force on turbine blades at a given speed.</p>
+                    <p class="feature-desc"><strong>Seasonality:</strong> Strong seasonal dependency observed. Winter months combine lower temperatures (higher density) with more frequent low-pressure systems (higher wind speeds), resulting in peak generation periods.</p>
                 </div>
             </div>
 
-            <div class="features-summary scroll-reveal">
+            <div class="feature-table">
                 <h3>Final Feature Set</h3>
-                <div class="features-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Category</th>
-                                <th>Features</th>
-                                <th>Purpose</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Time Cyclical</td>
-                                <td>hour_sin, hour_cos, month_sin, month_cos</td>
-                                <td>capture daily and annual cycles</td>
-                            </tr>
-                            <tr>
-                                <td>Physical</td>
-                                <td>wind_potential, air_density, wind_power</td>
-                                <td>physics-based energy relationships</td>
-                            </tr>
-                            <tr>
-                                <td>Lag Features</td>
-                                <td>gen_lag_1h, gen_lag_2h, gen_lag_24h</td>
-                                <td>temporal dependencies</td>
-                            </tr>
-                            <tr>
-                                <td>Raw Weather</td>
-                                <td>wind_speed_100, wind_dir_100, t2m, sp</td>
-                                <td>primary meteorological inputs</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Features</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Time Cyclical</td>
+                            <td><code>hour_sin, hour_cos, month_sin, month_cos</code></td>
+                            <td>capture daily and annual cycles</td>
+                        </tr>
+                        <tr>
+                            <td>Physical</td>
+                            <td><code>wind_potential, air_density, wind_power</code></td>
+                            <td>physics-based energy relationships</td>
+                        </tr>
+                        <tr>
+                            <td>Lag Features</td>
+                            <td><code>gen_lag_1h, gen_lag_2h, gen_lag_24h</code></td>
+                            <td>temporal dependencies</td>
+                        </tr>
+                        <tr>
+                            <td>Raw Weather</td>
+                            <td><code>wind_speed_100, wind_dir_100, t2m, sp</code></td>
+                            <td>primary meteorological inputs</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </section>
 
     <section id="lstm-model" class="section">
         <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-overline">Notebook 5</span>
-                <h2 class="section-title"><span>LSTM Modeling</span></h2>
-                <p class="section-description">
-                    <code>LSTM.ipynb</code> - Stacked LSTM (Long Short-Term Memory) neural network implementation for day-ahead wind power generation forecasting.
-                </p>
+            <div class="section-header">
+                <span class="section-number">07</span>
+                <h2 class="section-title">LSTM Modeling</h2>
+                <p class="section-subtitle">LSTM.ipynb</p>
             </div>
 
-            <div class="notebook-objective scroll-reveal">
+            <div class="notebook-objective">
                 <h3>Primary Objective</h3>
                 <p>Implement a deep learning model to capture complex temporal dependencies in the 48-hour input sequence and predict wind energy generation for the next 24 hours.</p>
             </div>
 
-            <div class="steps-breakdown scroll-reveal">
-                <h3>Model Architecture</h3>
-
-                <div class="model-architecture-diagram">
-                    <div class="arch-layer input-layer">
-                        <div class="layer-label">Input Layer</div>
-                        <div class="layer-details">
-                            <span class="layer-type">LSTM (64 units, ReLU)</span>
-                            <div class="layer-config">L2 regularization: λ=0.001</div>
-                            <div class="layer-config">return_sequences=True</div>
-                        </div>
-                    </div>
-                    <div class="arch-connector">↓</div>
-                    <div class="arch-layer dropout-1">
-                        <div class="layer-label">Dropout 1</div>
-                        <div class="layer-details">
-                            <span class="layer-type">Rate: 0.2 (20%)</span>
-                            <div class="layer-config">Random deactivation for regularization</div>
-                        </div>
-                    </div>
-                    <div class="arch-connector">↓</div>
-                    <div class="arch-layer hidden-layer">
-                        <div class="layer-label">Hidden Layer</div>
-                        <div class="layer-details">
-                            <span class="layer-type">LSTM (32 units, ReLU)</span>
-                            <div class="layer-config">Processes temporal features</div>
-                        </div>
-                    </div>
-                    <div class="arch-connector">↓</div>
-                    <div class="arch-layer dropout-2">
-                        <div class="layer-label">Dropout 2</div>
-                        <div class="layer-details">
-                            <span class="layer-type">Rate: 0.2 (20%)</span>
-                            <div class="layer-config">Further mitigates overfitting</div>
-                        </div>
-                    </div>
-                    <div class="arch-connector">↓</div>
-                    <div class="arch-layer output-layer">
-                        <div class="layer-label">Output Layer</div>
-                        <div class="layer-details">
-                            <span class="layer-type">Dense (24 neurons)</span>
-                            <div class="layer-config">24-hour forecast (t+1 to t+24)</div>
-                        </div>
-                    </div>
+            <div class="model-diagram">
+                <div class="model-layer">
+                    <span class="layer-label">Input Layer</span>
+                    <span class="layer-detail">LSTM (64 units, ReLU)<br>L2 regularization: λ=0.001<br>return_sequences=True</span>
                 </div>
+                <div class="model-arrow">↓</div>
+                <div class="model-layer">
+                    <span class="layer-label">Dropout 1</span>
+                    <span class="layer-detail">Rate: 0.2 (20%)<br>Random deactivation for regularization</span>
+                </div>
+                <div class="model-arrow">↓</div>
+                <div class="model-layer">
+                    <span class="layer-label">Hidden Layer</span>
+                    <span class="layer-detail">LSTM (32 units, ReLU)<br>Processes temporal features</span>
+                </div>
+                <div class="model-arrow">↓</div>
+                <div class="model-layer">
+                    <span class="layer-label">Dropout 2</span>
+                    <span class="layer-detail">Rate: 0.2 (20%)<br>Further mitigates overfitting</span>
+                </div>
+                <div class="model-arrow">↓</div>
+                <div class="model-layer">
+                    <span class="layer-label">Output Layer</span>
+                    <span class="layer-detail">Dense (24 neurons)<br>24-hour forecast (t+1 to t+24)</span>
+                </div>
+            </div>
 
-                <div class="model-details scroll-reveal">
-                    <h4>Model Compilation Settings</h4>
-                    <ul class="feature-list">
+            <div class="model-config">
+                <div class="config-block">
+                    <h4>Compilation Settings</h4>
+                    <ul>
                         <li><strong>Optimizer:</strong> Adam (Adaptive Moment Estimation)</li>
                         <li><strong>Learning Rate:</strong> 0.001</li>
-                        <li><strong>Why Adam:</strong> Computationally efficient and well-suited for non-stationary objectives, automatically adapts learning rate for each parameter, facilitating faster convergence</li>
+                        <li><strong>Why Adam:</strong> Computationally efficient and well-suited for non-stationary objectives, automatically adapts learning rate for each parameter</li>
                         <li><strong>Loss Function:</strong> Mean Squared Error (MSE)</li>
-                        <li><strong>Why MSE:</strong> Penalizes larger errors more heavily, helps model focus on minimizing significant deviations in power generation predictions</li>
-                        <li><strong>Evaluation Metric:</strong> Mean Squared Error (MSE) for regression</li>
+                        <li><strong>Why MSE:</strong> Penalizes larger errors more heavily, helps model focus on minimizing significant deviations</li>
                     </ul>
-
+                </div>
+                <div class="config-block">
                     <h4>Training Parameters</h4>
-                    <ul class="feature-list">
+                    <ul>
                         <li><strong>Input Sequence:</strong> 48 hours × 20 features</li>
-                        <li><strong>Data Splitting:</strong> Chronological split (80% train, 20% test) to preserve temporal order</li>
-                        <li><strong>Validation Split:</strong> 10% of training data for validation</li>
+                        <li><strong>Data Splitting:</strong> Chronological split (80% train, 20% test)</li>
+                        <li><strong>Validation Split:</strong> 10% of training data</li>
                     </ul>
-
+                </div>
+                <div class="config-block">
                     <h4>Training Callbacks</h4>
-                    <div class="callbacks-container">
-                        <div class="callback-card">
-                            <h5>EarlyStopping</h5>
-                            <p>Training halts if validation loss does not improve for <strong>10 consecutive epochs</strong>, restoring best model weights. Prevents overfitting.</p>
-                        </div>
-                        <div class="callback-card">
-                            <h5>ReduceLROnPlateau</h5>
-                            <p>Learning rate reduced by factor of <strong>0.5</strong> if validation loss plateaus for <strong>3 epochs</strong>, allowing model to fine-tune weights in smaller steps.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="training-analysis scroll-reveal">
-                <h3>Training Convergence Analysis</h3>
-                <div class="training-insight">
-                    <h4>Key Observations from Training Loss Plot</h4>
-                    <ul class="feature-list">
-                        <li><strong>Rapid Convergence:</strong> Most significant learning occurred within first 5 epochs, both training and validation loss dropped precipitously. Indicates LSTM architecture (64+32 units) sufficiently capable.</li>
-                        <li><strong>Absence of Overfitting:</strong> Validation loss remained slightly below or indistinguishable from training loss for majority of training duration.</li>
-                        <li><strong>Stability:</strong> Post-convergence (Epoch 10+), both curves flattened and remained parallel without divergence.</li>
+                    <ul>
+                        <li><strong>EarlyStopping:</strong> Training halts if validation loss does not improve for 10 consecutive epochs, restoring best model weights</li>
+                        <li><strong>ReduceLROnPlateau:</strong> Learning rate reduced by factor of 0.5 if validation loss plateaus for 3 epochs</li>
                     </ul>
                 </div>
             </div>
 
-            <div class="evaluation-methodology scroll-reveal">
+            <div class="analysis-block">
+                <h3>Training Convergence Analysis</h3>
+                <p><strong>Key Observations from Training Loss Plot:</strong></p>
+                <ul class="feature-list">
+                    <li><strong>Rapid Convergence:</strong> Most significant learning occurred within first 5 epochs, both training and validation loss dropped precipitously</li>
+                    <li><strong>Absence of Overfitting:</strong> Validation loss remained slightly below or indistinguishable from training loss for majority of training duration</li>
+                    <li><strong>Stability:</strong> Post-convergence (Epoch 10+), both curves flattened and remained parallel without divergence</li>
+                </ul>
+            </div>
+
+            <div class="analysis-block">
                 <h3>Evaluation Methodology</h3>
                 <p>Raw model predictions (normalized values 0-1) transformed back to original unit of measurement (Megawatts) for real-world evaluation.</p>
-                <div class="metrics-explained">
-                    <div class="metric-card-inline">
-                        <h5>Mean Absolute Error (MAE)</h5>
-                        <p>Represents average magnitude of errors in predictions, without considering their direction.</p>
-                    </div>
-                    <div class="metric-card-inline">
-                        <h5>Root Mean Squared Error (RMSE)</h5>
-                        <p>Measures square root of average of squared differences. Penalizes larger errors more heavily, useful for identifying how well model handles peak generation events.</p>
-                    </div>
-                    <div class="metric-card-inline">
-                        <h5>R-Squared (R²)</h5>
-                        <p>Statistical measure representing proportion of variance in wind power that is explained by weather features in the model.</p>
-                    </div>
-                    <div class="metric-card-inline">
-                        <h5>Mean Error Percentage</h5>
-                        <p>Relative metric calculated as MAE divided by average actual generation, providing intuitive percentage of error relative to grid's capacity.</p>
-                    </div>
-                </div>
+                <ul class="feature-list">
+                    <li><strong>Mean Absolute Error (MAE):</strong> Average magnitude of errors in predictions</li>
+                    <li><strong>Root Mean Squared Error (RMSE):</strong> Penalizes larger errors more heavily, useful for identifying how well model handles peak generation events</li>
+                    <li><strong>R-Squared (R²):</strong> Proportion of variance in wind power explained by weather features</li>
+                    <li><strong>Mean Error Percentage:</strong> MAE divided by average actual generation, providing intuitive percentage of error</li>
+                </ul>
             </div>
 
-            <div class="visualization-insights scroll-reveal">
-                <h3>Visualization & Qualitative Assessment</h3>
-                <p>Visualized relationship between predicted values and ground truth over a specific 200-hour window.</p>
-                <div class="qualitative-insight">
-                    <strong>Conclusion:</strong> Most temporal features were successfully captured by LSTM model, showing good alignment between predictions and actual generation patterns.
-                </div>
-            </div>
-
-            <div class="regional-modeling scroll-reveal">
-                <h3>Multi-TSO Implementation</h3>
-                <p>Created specialized function for model training and evaluation to apply the same architecture to all TSO regions:</p>
-                <div class="regional-results">
-                    <div class="region-result">
-                        <h4>50 Hertz</h4>
-                        <ul class="feature-list">
-                            <li>MAE: 954.88 MW</li>
-                            <li>RMSE: 1,448.03 MW</li>
-                            <li>R²: 0.7781</li>
-                            <li>Mean Error: 5.83%</li>
-                        </ul>
+            <div class="analysis-block">
+                <h3>Multi-TSO Implementation Results</h3>
+                <div class="results-summary">
+                    <div class="result-stat">
+                        <span class="stat-value">50 Hertz</span>
+                        <span class="stat-label">MAE: 954.88 MW | RMSE: 1,448.03 MW | R²: 0.7781 | Error: 5.83%</span>
                     </div>
-                    <div class="region-result">
-                        <h4>Amprion</h4>
-                        <ul class="feature-list">
-                            <li>MAE: 966.66 MW</li>
-                            <li>RMSE: 1,448.53 MW</li>
-                            <li>R²: 0.8387</li>
-                            <li>Mean Error: 4.81%</li>
-                        </ul>
+                    <div class="result-stat">
+                        <span class="stat-value">Amprion</span>
+                        <span class="stat-label">MAE: 966.66 MW | RMSE: 1,448.53 MW | R²: 0.8387 | Error: 4.81%</span>
                     </div>
-                    <div class="region-result">
-                        <h4>TransnetBW</h4>
-                        <ul class="feature-list">
-                            <li>MAE: 328.20 MW</li>
-                            <li>RMSE: 504.57 MW</li>
-                            <li>R²: 0.8844</li>
-                            <li>Mean Error: 4.96%</li>
-                        </ul>
+                    <div class="result-stat">
+                        <span class="stat-value">TransnetBW</span>
+                        <span class="stat-label">MAE: 328.20 MW | RMSE: 504.57 MW | R²: 0.8844 | Error: 4.96%</span>
                     </div>
                 </div>
             </div>
@@ -900,195 +712,113 @@ TransnetBW_wind_speed_100, TransnetBW_t2m, TransnetBW_sp</pre>
 
     <section id="results" class="section">
         <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-overline">Final Results</span>
-                <h2 class="section-title"><span>Model Performance Summary</span></h2>
-                <p class="section-description">
-                    Comprehensive evaluation across all Transmission System Operator zones demonstrating exceptional forecasting accuracy and reliability.
-                </p>
+            <div class="section-header">
+                <span class="section-number">08</span>
+                <h2 class="section-title">Model Performance Summary</h2>
+                <p class="section-subtitle">Comprehensive evaluation across all TSO zones</p>
             </div>
 
-            <div class="overall-results scroll-reveal">
-                <h3>Aggregate Performance</h3>
-                <div class="aggregate-stats">
-                    <div class="aggregate-card">
-                        <div class="aggregate-number">5.20%</div>
-                        <div class="aggregate-label">Mean Error Rate</div>
-                        <div class="aggregate-desc">Average across all TSO zones</div>
-                    </div>
-                    <div class="aggregate-card">
-                        <div class="aggregate-number">749.91 MW</div>
-                        <div class="aggregate-label">Mean Absolute Error</div>
-                        <div class="aggregate-desc">Average prediction deviation</div>
-                    </div>
-                    <div class="aggregate-card">
-                        <div class="aggregate-number">1,133.71 MW</div>
-                        <div class="aggregate-label">Root Mean Squared Error</div>
-                        <div class="aggregate-desc">Peak event handling</div>
-                    </div>
-                    <div class="aggregate-card">
-                        <div class="aggregate-number">0.8337</div>
-                        <div class="aggregate-label">Average R² Score</div>
-                        <div class="aggregate-desc">83% variance explained</div>
-                    </div>
+            <div class="results-summary">
+                <div class="result-stat">
+                    <span class="stat-value">5.20%</span>
+                    <span class="stat-label">Mean Error Rate</span>
+                </div>
+                <div class="result-stat">
+                    <span class="stat-value">749.91 MW</span>
+                    <span class="stat-label">Mean Absolute Error</span>
+                </div>
+                <div class="result-stat">
+                    <span class="stat-value">0.8337</span>
+                    <span class="stat-label">Average R² Score</span>
                 </div>
             </div>
 
-            <div class="results-table-section scroll-reveal">
-                <h3>Detailed Results by TSO Zone</h3>
-                <div class="results-table">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>TSO Zone</th>
-                                <th>MAE (MW)</th>
-                                <th>RMSE (MW)</th>
-                                <th>R² Score</th>
-                                <th>Mean Error %</th>
-                                <th>Performance</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="result-row">
-                                <td>50 Hertz</td>
-                                <td>954.88</td>
-                                <td>1,448.03</td>
-                                <td>0.7781</td>
-                                <td>5.83%</td>
-                                <td><span class="perf-good">Good</span></td>
-                            </tr>
-                            <tr class="result-row">
-                                <td>Amprion</td>
-                                <td>966.66</td>
-                                <td>1,448.53</td>
-                                <td>0.8387</td>
-                                <td>4.81%</td>
-                                <td><span class="perf-excellent">Excellent</span></td>
-                            </tr>
-                            <tr class="result-row">
-                                <td>TransnetBW</td>
-                                <td>328.20</td>
-                                <td>504.57</td>
-                                <td>0.8844</td>
-                                <td>4.96%</td>
-                                <td><span class="perf-excellent">Excellent</span></td>
-                            </tr>
-                            <tr class="aggregate-row">
-                                <td><strong>Average</strong></td>
-                                <td><strong>749.91</strong></td>
-                                <td><strong>1,133.71</strong></td>
-                                <td><strong>0.8337</strong></td>
-                                <td><strong>5.20%</strong></td>
-                                <td><span class="perf-good">Good</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+            <div class="results-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TSO Zone</th>
+                            <th>MAE (MW)</th>
+                            <th>RMSE (MW)</th>
+                            <th>R² Score</th>
+                            <th>Error %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>50 Hertz</td>
+                            <td>954.88</td>
+                            <td>1,448.03</td>
+                            <td>0.7781</td>
+                            <td>5.83%</td>
+                        </tr>
+                        <tr>
+                            <td>Amprion</td>
+                            <td>966.66</td>
+                            <td>1,448.53</td>
+                            <td>0.8387</td>
+                            <td>4.81%</td>
+                        </tr>
+                        <tr>
+                            <td>TransnetBW</td>
+                            <td>328.20</td>
+                            <td>504.57</td>
+                            <td>0.8844</td>
+                            <td>4.96%</td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
 
-            <div class="key-findings scroll-reveal">
+            <div class="findings">
                 <h3>Key Findings</h3>
-                <div class="findings-grid stagger-container">
+                <div class="finding-cards">
                     <div class="finding-card">
+                        <span class="finding-number">01</span>
                         <h4>High Accuracy</h4>
-                        <p>The model achieved an average R² score of <strong>0.8337</strong>, explaining over 83% of variance in wind generation - significantly above industry benchmarks.</p>
+                        <p>The model achieved an average R² score of 0.8337, explaining over 83% of variance in wind generation - significantly above industry benchmarks.</p>
                     </div>
                     <div class="finding-card">
+                        <span class="finding-number">02</span>
                         <h4>Low Error Rate</h4>
-                        <p>Average mean error rate of only <strong>5.20%</strong> across all TSO zones, well below industry standard threshold (10-15% for inland wind).</p>
+                        <p>Average mean error rate of only 5.20% across all TSO zones, well below industry standard threshold (10-15% for inland wind).</p>
                     </div>
                     <div class="finding-card">
+                        <span class="finding-number">03</span>
                         <h4>Regional Variation</h4>
-                        <p>TransnetBW showed best performance (R²=0.8844), likely due to smaller capacity and more predictable patterns. Amprion also performed excellently with 4.81% error rate.</p>
+                        <p>TransnetBW showed best performance (R²=0.8844), likely due to smaller capacity and more predictable patterns. Amprion also performed well with 4.81% error rate.</p>
                     </div>
                     <div class="finding-card">
+                        <span class="finding-number">04</span>
                         <h4>Robustness</h4>
                         <p>Model performed consistently across all four German transmission zones, demonstrating robustness to regional differences in wind conditions and infrastructure.</p>
                     </div>
                     <div class="finding-card">
+                        <span class="finding-number">05</span>
                         <h4>Successful LSTM Architecture</h4>
                         <p>Stacked LSTM (64+32 units) with regularization successfully captured complex temporal dependencies while avoiding overfitting, as evidenced by parallel training/validation loss curves.</p>
                     </div>
-                </div>
-        </div>
-    </section>
-
-    <section class="notebooks-section">
-        <div class="container">
-            <div class="section-header scroll-reveal">
-                <span class="section-overline">Complete Notebooks</span>
-                <h2 class="section-title"><span>Analysis Pipeline</span></h2>
-                <p class="section-description">
-                    All analysis notebooks are available in the <code>Notebooks/</code> directory, providing reproducible, step-by-step analysis.
-                </p>
-            </div>
-
-            <div class="notebooks-grid stagger-container scroll-reveal">
-                <div class="notebook-card">
-                    <div class="notebook-number">01</div>
-                    <h4>Wind_Farm_DE_notebook.ipynb</h4>
-                    <p>Wind farm data processing from German government registry, TSO zone assignment, and coordinate extraction.</p>
-                    <ul class="notebook-features">
-                        <li>XML parsing and catalog merging</li>
-                        <li>Operational status filtering</li>
-                        <li>TSO zone mapping</li>
-                        <li>Coordinate validation</li>
-                    </ul>
-                </div>
-                <div class="notebook-card">
-                    <div class="notebook-number">02</div>
-                    <h4>weather_notebook_finale.ipynb</h4>
-                    <p>ERA5 weather data extraction, grid point matching, and capacity-weighted aggregation for each TSO zone.</p>
-                    <ul class="notebook-features">
-                        <li>Copernicus CDS API integration</li>
-                        <li>Nearest neighbor grid matching</li>
-                        <li>Wind speed/direction calculation</li>
-                        <li>Capacity-weighted averaging</li>
-                    </ul>
-                </div>
-                <div class="notebook-card">
-                    <div class="notebook-number">03</div>
-                    <h4>DSWP_main_notebook_finale.ipynb</h4>
-                    <p>Main exploratory data analysis including power curves, seasonal patterns, efficiency analysis, and visualizations.</p>
-                    <ul class="notebook-features">
-                        <li>Data cleaning and imputation</li>
-                        <li>Power curve analysis</li>
-                        <li>Wind direction polar plots</li>
-                        <li>Seasonal pattern discovery</li>
-                    </ul>
-                </div>
-                <div class="notebook-card">
-                    <div class="notebook-number">04</div>
-                    <h4>feature_engg_selection.ipynb</h4>
-                    <p>Advanced feature engineering creating cyclical time features, physical wind features, and lag features.</p>
-                    <ul class="notebook-features">
-                        <li>Cyclical time encoding</li>
-                        <li>Air density calculation</li>
-                        <li>Lag feature creation</li>
-                        <li>Feature importance analysis</li>
-                    </ul>
-                </div>
-                <div class="notebook-card">
-                    <div class="notebook-number">05</div>
-                    <h4>LSTM.ipynb</h4>
-                    <p>Stacked LSTM neural network implementation with training, evaluation, and visualization of forecasting results.</p>
-                    <ul class="notebook-features">
-                        <li>Model architecture definition</li>
-                        <li>Training with callbacks</li>
-                        <li>Multi-TSO evaluation</li>
-                        <li>Performance metrics calculation</li>
-                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <p>&copy; 2025 German Wind Energy Forecasting System | Complete End-to-End Data Science Project Documentation</p>
-                <p class="footer-subtitle">Advancing Renewable Energy Intelligence with Deep Learning</p>
-                <p class="footer-note">Comprehensive documentation of 5 notebooks spanning data preprocessing, feature engineering, exploratory analysis, and LSTM modeling for German wind energy forecasting.</p>
+        <div class="footer-inner">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <span class="footer-mark">◆</span>
+                    <span class="footer-title">DSWP</span>
+                </div>
+                <p class="footer-desc">German Wind Energy Forecasting System - Complete end-to-end data science project documentation with comprehensive methodology from data preprocessing to LSTM modeling.</p>
+            </div>
+            <div class="footer-links">
+                <a href="https://code.ovgu.de/uvam02in/dswp-energy/" target="_blank">GitLab Repository</a>
+                <a href="https://www.smard.de/en/" target="_blank">SMARD Data</a>
+                <a href="https://data.open-power-system-data.org/" target="_blank">Open Power System Data</a>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 German Wind Energy Forecasting System | Advancing Renewable Energy Intelligence</span>
             </div>
         </div>
     </footer>

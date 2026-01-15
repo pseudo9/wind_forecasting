@@ -1,133 +1,210 @@
 // ===================================
-// DSWP Website - Enhanced JavaScript
+// DSWP Wind Energy Website
+// Enhanced JavaScript with Wind Particles
 // ===================================
 
 document.addEventListener('DOMContentLoaded', function() {
-    // Initialize all components
+    initWindParticles();
     initMobileMenu();
     initSmoothScroll();
     initNavbarScroll();
     initScrollAnimations();
     initCharts();
-    initAccordions();
 });
 
 // ===================================
-// Accordion Functionality
+// Wind Particle Canvas Animation
 // ===================================
 
-function initAccordions() {
-    const accordionItems = document.querySelectorAll('.accordion-item');
-    
-    accordionItems.forEach(item => {
-        const header = item.querySelector('.accordion-header');
-        const content = item.querySelector('.accordion-content');
-        
-        header.addEventListener('click', () => {
-            toggleAccordion(header);
-        });
-    });
-}
+function initWindParticles() {
+    const canvas = document.getElementById('windCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let scrollSpeed = 0;
+    let lastScrollY = 0;
 
-function toggleAccordion(header) {
-    const content = header.nextElementSibling;
-    const arrow = header.querySelector('.accordion-arrow');
-    const isActive = content.classList.contains('active');
-    
-    // Close all other accordions
-    document.querySelectorAll('.accordion-content').forEach(item => {
-        if (item !== content) {
-            item.classList.remove('active');
-            item.style.maxHeight = null;
-            const itemArrow = item.previousElementSibling.querySelector('.accordion-arrow');
-            if (itemArrow) {
-                itemArrow.textContent = '▼';
+    // Set canvas size
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Track scroll speed
+    window.addEventListener('scroll', () => {
+        const currentScrollY = window.pageYOffset;
+        scrollSpeed = Math.abs(currentScrollY - lastScrollY);
+        lastScrollY = currentScrollY;
+    });
+
+    // Particle class
+    class Particle {
+        constructor() {
+            this.reset();
+        }
+
+        reset() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5;
+            this.speedX = Math.random() * 0.5 + 0.1;
+            this.speedY = (Math.random() - 0.5) * 0.2;
+            this.opacity = Math.random() * 0.5 + 0.1;
+            this.color = this.getRandomColor();
+        }
+
+        getRandomColor() {
+            const colors = [
+                'rgba(255, 107, 53,',  // Orange
+                'rgba(230, 57, 70,',    // Pink
+                'rgba(123, 44, 191,',   // Purple
+                'rgba(67, 97, 238,',    // Indigo
+                'rgba(6, 182, 212,'     // Teal
+            ];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        update() {
+            // Base movement
+            this.x += this.speedX + (scrollSpeed * 0.02);
+            this.y += this.speedY;
+
+            // Reset particle if it goes off screen
+            if (this.x > canvas.width + 10) {
+                this.x = -10;
+                this.y = Math.random() * canvas.height;
+            }
+            if (this.x < -10) {
+                this.x = canvas.width + 10;
+                this.y = Math.random() * canvas.height;
+            }
+            if (this.y > canvas.height + 10) {
+                this.y = -10;
+                this.x = Math.random() * canvas.width;
+            }
+            if (this.y < -10) {
+                this.y = canvas.height + 10;
+                this.x = Math.random() * canvas.width;
+            }
+
+            // Decay scroll speed influence
+            scrollSpeed *= 0.95;
+        }
+
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = this.color + this.opacity + ')';
+            ctx.fill();
+
+            // Draw trail
+            if (scrollSpeed > 1) {
+                ctx.beginPath();
+                ctx.moveTo(this.x, this.y);
+                ctx.lineTo(this.x - (scrollSpeed * 2), this.y);
+                ctx.strokeStyle = this.color + (this.opacity * 0.3) + ')';
+                ctx.lineWidth = this.size;
+                ctx.stroke();
             }
         }
-    });
-    
-    // Toggle current accordion
-    if (isActive) {
-        content.classList.remove('active');
-        content.style.maxHeight = null;
-        arrow.textContent = '▼';
-    } else {
-        content.classList.add('active');
-        content.style.maxHeight = content.scrollHeight + 'px';
-        arrow.textContent = '▲';
     }
+
+    // Create particles
+    const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
+    for (let i = 0; i < particleCount; i++) {
+        particles.push(new Particle());
+    }
+
+    // Animation loop
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        particles.forEach(particle => {
+            particle.update();
+            particle.draw();
+        });
+
+        // Draw connections between nearby particles
+        particles.forEach((p1, i) => {
+            particles.slice(i + 1).forEach(p2 => {
+                const dx = p1.x - p2.x;
+                const dy = p1.y - p2.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 100) {
+                    ctx.beginPath();
+                    ctx.moveTo(p1.x, p1.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    const opacity = (1 - distance / 100) * 0.15;
+                    ctx.strokeStyle = `rgba(255, 107, 53, ${opacity})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                }
+            });
+        });
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
 }
 
-// ===================================
-// Navbar Scroll Effect
 // ===================================
 // Mobile Menu Toggle
 // ===================================
 
 function initMobileMenu() {
-    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-    const navMenu = document.querySelector('.nav-menu');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
 
-    if (!mobileMenuBtn || !navMenu) return;
+    if (!menuToggle || !navLinks) return;
 
     let isMenuOpen = false;
 
-    mobileMenuBtn.addEventListener('click', function() {
+    menuToggle.addEventListener('click', () => {
         isMenuOpen = !isMenuOpen;
 
         if (isMenuOpen) {
-            navMenu.style.display = 'flex';
-            navMenu.style.flexDirection = 'column';
-            navMenu.style.position = 'absolute';
-            navMenu.style.top = '100%';
-            navMenu.style.left = '0';
-            navMenu.style.right = '0';
-            navMenu.style.background = 'rgba(13, 31, 26, 0.98)';
-            navMenu.style.backdropFilter = 'blur(20px)';
-            navMenu.style.padding = '2rem';
-            navMenu.style.borderTop = '1px solid rgba(0, 245, 212, 0.1)';
-            navMenu.style.borderRadius = '0 0 24px 24px';
-            navMenu.style.boxShadow = '0 25px 50px rgba(0, 0, 0, 0.5)';
-            
+            navLinks.style.display = 'flex';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'rgba(10, 10, 10, 0.98)';
+            navLinks.style.backdropFilter = 'blur(20px)';
+            navLinks.style.padding = '2rem';
+            navLinks.style.borderTop = '1px solid rgba(255, 107, 53, 0.2)';
+
             // Animate hamburger to X
-            mobileMenuBtn.querySelector('span:nth-child(1)').style.transform = 'rotate(45deg) translate(6px, 6px)';
-            mobileMenuBtn.querySelector('span:nth-child(2)').style.opacity = '0';
-            mobileMenuBtn.querySelector('span:nth-child(3)').style.transform = 'rotate(-45deg) translate(5px, -6px)';
+            menuToggle.children[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+            menuToggle.children[1].style.transform = 'rotate(-45deg) translate(5px, -5px)';
         } else {
-            navMenu.style.display = '';
-            navMenu.style.flexDirection = '';
-            navMenu.style.position = '';
-            navMenu.style.top = '';
-            navMenu.style.left = '';
-            navMenu.style.right = '';
-            navMenu.style.background = '';
-            navMenu.style.backdropFilter = '';
-            navMenu.style.padding = '';
-            navMenu.style.borderTop = '';
-            navMenu.style.borderRadius = '';
-            navMenu.style.boxShadow = '';
-            
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.top = '';
+            navLinks.style.left = '';
+            navLinks.style.right = '';
+            navLinks.style.background = '';
+            navLinks.style.backdropFilter = '';
+            navLinks.style.padding = '';
+            navLinks.style.borderTop = '';
+
             // Reset hamburger
-            mobileMenuBtn.querySelector('span:nth-child(1)').style.transform = '';
-            mobileMenuBtn.querySelector('span:nth-child(2)').style.opacity = '1';
-            mobileMenuBtn.querySelector('span:nth-child(3)').style.transform = '';
+            menuToggle.children[0].style.transform = '';
+            menuToggle.children[1].style.transform = '';
         }
     });
 
     // Close menu when clicking a link
-    navMenu.querySelectorAll('a').forEach(link => {
+    navLinks.querySelectorAll('a').forEach(link => {
         link.addEventListener('click', () => {
             if (isMenuOpen) {
-                mobileMenuBtn.click();
+                menuToggle.click();
             }
         });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-        if (isMenuOpen && !mobileMenuBtn.contains(e.target) && !navMenu.contains(e.target)) {
-            mobileMenuBtn.click();
-        }
     });
 }
 
@@ -143,7 +220,7 @@ function initSmoothScroll() {
             const targetElement = document.querySelector(targetId);
 
             if (targetElement) {
-                const offsetTop = targetElement.offsetTop - 100;
+                const offsetTop = targetElement.offsetTop - 80;
                 window.scrollTo({
                     top: offsetTop,
                     behavior: 'smooth'
@@ -160,6 +237,7 @@ function initSmoothScroll() {
 function initNavbarScroll() {
     const navbar = document.querySelector('.navbar');
     const scrollBtn = createScrollToTopButton();
+
     let lastScroll = 0;
 
     window.addEventListener('scroll', () => {
@@ -200,7 +278,7 @@ function createScrollToTopButton() {
 }
 
 // ===================================
-// Scroll Animations with Stagger
+// Scroll Animations
 // ===================================
 
 function initScrollAnimations() {
@@ -214,66 +292,76 @@ function initScrollAnimations() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('visible');
-                
-                // For stagger containers, ensure children animate
-                if (entry.target.classList.contains('stagger-container')) {
-                    entry.target.classList.add('visible');
-                }
             }
         });
     }, observerOptions);
 
-    // Observe all scroll-reveal elements
-    document.querySelectorAll('.scroll-reveal, .stagger-container').forEach(el => {
+    // Observe all sections and cards
+    const elementsToAnimate = document.querySelectorAll(`
+        .section,
+        .overview-card,
+        .source-block,
+        .notebook-link,
+        .step-item,
+        .weather-card,
+        .eda-card,
+        .feature-block,
+        .finding-card,
+        .stat-card
+    `);
+
+    elementsToAnimate.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
         observer.observe(el);
     });
+
+    // Add visible class styles
+    const style = document.createElement('style');
+    style.textContent = `
+        .section.visible,
+        .overview-card.visible,
+        .source-block.visible,
+        .notebook-link.visible,
+        .step-item.visible,
+        .weather-card.visible,
+        .eda-card.visible,
+        .feature-block.visible,
+        .finding-card.visible,
+        .stat-card.visible {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+    `;
+    document.head.appendChild(style);
 }
 
 // ===================================
-// Mouse Tracking for Cards
-// ===================================
-
-function initMouseTracking() {
-    const cards = document.querySelectorAll('.metric-card, .stat-card, .insight-card');
-    
-    cards.forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width) * 100;
-            const y = ((e.clientY - rect.top) / rect.height) * 100;
-            
-            card.style.setProperty('--mouse-x', `${x}%`);
-            card.style.setProperty('--mouse-y', `${y}%`);
-        });
-    });
-}
-
-// ===================================
-// Initialize Charts with New Colors
+// Charts with Bold Colors
 // ===================================
 
 function initCharts() {
-    // Chart.js global defaults
-    Chart.defaults.color = '#94b5a5';
-    Chart.defaults.borderColor = 'rgba(0, 245, 212, 0.1)';
-    Chart.defaults.font.family = "'Instrument Serif', 'Georgia', serif";
-    
+    Chart.defaults.color = '#f5f5f5';
+    Chart.defaults.borderColor = 'rgba(255, 107, 53, 0.1)';
+    Chart.defaults.font.family = "'JetBrains Mono', monospace";
+
     const chartColors = {
-        cyan: 'rgba(0, 245, 212, 0.7)',
-        cyanBorder: 'rgba(0, 245, 212, 1)',
-        indigo: 'rgba(79, 70, 229, 0.7)',
-        indigoBorder: 'rgba(79, 70, 229, 1)',
-        amber: 'rgba(255, 149, 0, 0.7)',
-        amberBorder: 'rgba(255, 149, 0, 1)',
-        rose: 'rgba(255, 107, 107, 0.7)',
-        roseBorder: 'rgba(255, 107, 107, 1)',
-        teal: 'rgba(13, 74, 74, 0.7)',
-        tealBorder: 'rgba(13, 74, 74, 1)',
-        bg: 'rgba(13, 31, 26, 0.95)',
-        text: '#e8f5f0'
+        orange: 'rgba(255, 107, 53, 0.8)',
+        orangeBorder: 'rgb(255, 107, 53)',
+        pink: 'rgba(230, 57, 70, 0.8)',
+        pinkBorder: 'rgb(230, 57, 70)',
+        purple: 'rgba(123, 44, 191, 0.8)',
+        purpleBorder: 'rgb(123, 44, 191)',
+        indigo: 'rgba(67, 97, 238, 0.8)',
+        indigoBorder: 'rgb(67, 97, 238)',
+        teal: 'rgba(6, 182, 212, 0.8)',
+        tealBorder: 'rgb(6, 182, 212)',
+        bg: 'rgba(10, 10, 10, 0.95)',
+        text: '#f5f5f5'
     };
 
-    // TSO Zone Chart
+    // TSO Chart
     const tsoCtx = document.getElementById('tsoChart');
     if (tsoCtx) {
         new Chart(tsoCtx, {
@@ -284,19 +372,19 @@ function initCharts() {
                     label: 'Peak Capacity (MW)',
                     data: [16000, 16000, 9500, 1500],
                     backgroundColor: [
-                        chartColors.cyan,
-                        chartColors.indigo,
-                        chartColors.amber,
-                        chartColors.rose
+                        chartColors.orange,
+                        chartColors.pink,
+                        chartColors.purple,
+                        chartColors.indigo
                     ],
                     borderColor: [
-                        chartColors.cyanBorder,
-                        chartColors.indigoBorder,
-                        chartColors.amberBorder,
-                        chartColors.roseBorder
+                        chartColors.orangeBorder,
+                        chartColors.pinkBorder,
+                        chartColors.purpleBorder,
+                        chartColors.indigoBorder
                     ],
                     borderWidth: 2,
-                    borderRadius: 8,
+                    borderRadius: 0,
                     borderSkipped: false
                 }]
             },
@@ -311,16 +399,16 @@ function initCharts() {
                         backgroundColor: chartColors.bg,
                         titleColor: chartColors.text,
                         bodyColor: chartColors.text,
-                        borderColor: chartColors.cyanBorder,
+                        borderColor: chartColors.orangeBorder,
                         borderWidth: 2,
                         padding: 16,
                         titleFont: {
-                            family: "'Syne', sans-serif",
+                            family: "'Anton', sans-serif",
                             size: 14,
-                            weight: '600'
+                            weight: 400
                         },
                         bodyFont: {
-                            family: "'Instrument Serif', serif",
+                            family: "'JetBrains Mono', monospace",
                             size: 13
                         },
                         callbacks: {
@@ -334,7 +422,7 @@ function initCharts() {
                     y: {
                         beginAtZero: true,
                         grid: {
-                            color: 'rgba(0, 245, 212, 0.05)',
+                            color: 'rgba(255, 107, 53, 0.05)',
                             drawBorder: false
                         },
                         ticks: {
@@ -342,7 +430,7 @@ function initCharts() {
                                 return (value / 1000) + 'k';
                             },
                             font: {
-                                family: "'Syne', sans-serif"
+                                family: "'JetBrains Mono', monospace"
                             }
                         }
                     },
@@ -353,282 +441,9 @@ function initCharts() {
                         },
                         ticks: {
                             font: {
-                                family: "'Syne', sans-serif",
+                                family: "'Anton', sans-serif",
                                 size: 12,
-                                weight: '500'
-                            }
-                        }
-                    }
-                },
-                animation: {
-                    duration: 2000,
-                    easing: 'easeOutQuart'
-                }
-            }
-        });
-    }
-
-    // Feature Importance Chart
-    const featureCtx = document.getElementById('featureChart');
-    if (featureCtx) {
-        new Chart(featureCtx, {
-            type: 'bar',
-            data: {
-                labels: ['Wind Speed', 'Wind Power', 'Wind Potential', 'Temperature', 'Surface Pressure'],
-                datasets: [{
-                    label: 'Correlation Coefficient',
-                    data: [0.95, 0.92, 0.88, -0.45, -0.38],
-                    backgroundColor: function(context) {
-                        const value = context.raw;
-                        return value >= 0 ? chartColors.cyan : chartColors.rose;
-                    },
-                    borderColor: function(context) {
-                        const value = context.raw;
-                        return value >= 0 ? chartColors.cyanBorder : chartColors.roseBorder;
-                    },
-                    borderWidth: 2,
-                    borderRadius: 6,
-                    borderSkipped: false
-                }]
-            },
-            options: {
-                indexAxis: 'y',
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-                    tooltip: {
-                        backgroundColor: chartColors.bg,
-                        titleColor: chartColors.text,
-                        bodyColor: chartColors.text,
-                        borderColor: chartColors.cyanBorder,
-                        borderWidth: 2,
-                        padding: 16,
-                        titleFont: {
-                            family: "'Syne', sans-serif",
-                            size: 14,
-                            weight: '600'
-                        },
-                        bodyFont: {
-                            family: "'Instrument Serif', serif",
-                            size: 13
-                        },
-                        callbacks: {
-                            label: function(context) {
-                                return `Correlation: ${context.parsed.x.toFixed(2)}`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        beginAtZero: true,
-                        grid: {
-                            color: 'rgba(0, 245, 212, 0.05)',
-                            drawBorder: false
-                        },
-                        ticks: {
-                            font: {
-                                family: "'Syne', sans-serif"
-                            }
-                        }
-                    },
-                    y: {
-                        grid: {
-                            display: false,
-                            drawBorder: false
-                        },
-                        ticks: {
-                            font: {
-                                family: "'Syne', sans-serif",
-                                size: 13,
-                                weight: '500'
-                            }
-                        }
-                    }
-                },
-                animation: {
-                    duration: 2000,
-                    easing: 'easeOutQuart'
-                }
-            }
-        });
-    }
-
-     // Error Rate Chart
-     const errorCtx = document.getElementById('errorChart');
-     if (errorCtx) {
-         new Chart(errorCtx, {
-             type: 'bar',
-             data: {
-                 labels: ['50 Hertz', 'Amprion', 'TransnetBW'],
-                 datasets: [{
-                     label: 'Error Rate (%)',
-                     data: [5.83, 4.81, 4.96],
-                     backgroundColor: [
-                         chartColors.cyan,
-                         chartColors.indigo,
-                         chartColors.amber
-                     ],
-                     borderColor: [
-                         chartColors.cyanBorder,
-                         chartColors.indigoBorder,
-                         chartColors.amberBorder
-                     ],
-                     borderWidth: 2,
-                     borderRadius: 8,
-                     borderSkipped: false
-                 }]
-             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-                    tooltip: {
-                        backgroundColor: chartColors.bg,
-                        titleColor: chartColors.text,
-                        bodyColor: chartColors.text,
-                        borderColor: chartColors.cyanBorder,
-                        borderWidth: 2,
-                        padding: 16,
-                        titleFont: {
-                            family: "'Syne', sans-serif",
-                            size: 14,
-                            weight: '600'
-                        },
-                        bodyFont: {
-                            family: "'Instrument Serif', serif",
-                            size: 13
-                        },
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.parsed.y}% error rate`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            color: 'rgba(0, 245, 212, 0.05)',
-                            drawBorder: false
-                        },
-                        ticks: {
-                            callback: function(value) {
-                                return value + '%';
-                            },
-                            font: {
-                                family: "'Syne', sans-serif"
-                            }
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false,
-                            drawBorder: false
-                        },
-                        ticks: {
-                            font: {
-                                family: "'Syne', sans-serif",
-                                size: 12,
-                                weight: '500'
-                            }
-                        }
-                    }
-                },
-                animation: {
-                    duration: 2000,
-                    easing: 'easeOutQuart'
-                }
-            }
-        });
-    }
-
-     // R² Score Chart
-     const r2Ctx = document.getElementById('r2Chart');
-     if (r2Ctx) {
-         new Chart(r2Ctx, {
-             type: 'bar',
-             data: {
-                 labels: ['50 Hertz', 'Amprion', 'TransnetBW'],
-                 datasets: [{
-                     label: 'R² Score',
-                     data: [0.7781, 0.8387, 0.8844],
-                     backgroundColor: [
-                         chartColors.cyan,
-                         chartColors.indigo,
-                         chartColors.amber
-                     ],
-                     borderColor: [
-                         chartColors.cyanBorder,
-                         chartColors.indigoBorder,
-                         chartColors.amberBorder
-                     ],
-                     borderWidth: 2,
-                     borderRadius: 8,
-                     borderSkipped: false
-                 }]
-             },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    },
-                    tooltip: {
-                        backgroundColor: chartColors.bg,
-                        titleColor: chartColors.text,
-                        bodyColor: chartColors.text,
-                        borderColor: chartColors.indigoBorder,
-                        borderWidth: 2,
-                        padding: 16,
-                        titleFont: {
-                            family: "'Syne', sans-serif",
-                            size: 14,
-                            weight: '600'
-                        },
-                        bodyFont: {
-                            family: "'Instrument Serif', serif",
-                            size: 13
-                        },
-                        callbacks: {
-                            label: function(context) {
-                                return `R² Score: ${context.parsed.y.toFixed(4)}`;
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        max: 1,
-                        grid: {
-                            color: 'rgba(0, 245, 212, 0.05)',
-                            drawBorder: false
-                        },
-                        ticks: {
-                            font: {
-                                family: "'Syne', sans-serif"
-                            }
-                        }
-                    },
-                    x: {
-                        grid: {
-                            display: false,
-                            drawBorder: false
-                        },
-                        ticks: {
-                            font: {
-                                family: "'Syne', sans-serif",
-                                size: 12,
-                                weight: '500'
+                                weight: 400
                             }
                         }
                     }
@@ -651,23 +466,23 @@ function initCharts() {
                 datasets: [{
                     label: 'Wind Energy (TWh)',
                     data: [77.2, 95.5, 111.1, 114.1, 123.8, 93.2],
-                    borderColor: chartColors.cyanBorder,
-                    backgroundColor: (context) => {
+                    borderColor: chartColors.orangeBorder,
+                    backgroundColor: function(context) {
                         const ctx = context.chart.ctx;
                         const gradient = ctx.createLinearGradient(0, 0, 0, 400);
-                        gradient.addColorStop(0, 'rgba(0, 245, 212, 0.3)');
-                        gradient.addColorStop(1, 'rgba(0, 245, 212, 0.0)');
+                        gradient.addColorStop(0, 'rgba(255, 107, 53, 0.3)');
+                        gradient.addColorStop(1, 'rgba(255, 107, 53, 0.0)');
                         return gradient;
                     },
                     borderWidth: 3,
                     fill: true,
                     tension: 0.4,
                     pointBackgroundColor: chartColors.bg,
-                    pointBorderColor: chartColors.cyanBorder,
+                    pointBorderColor: chartColors.orangeBorder,
                     pointBorderWidth: 3,
                     pointRadius: 6,
                     pointHoverRadius: 9,
-                    pointHoverBackgroundColor: chartColors.cyan,
+                    pointHoverBackgroundColor: chartColors.orange,
                     pointHoverBorderColor: chartColors.bg,
                     pointHoverBorderWidth: 4
                 }]
@@ -683,16 +498,16 @@ function initCharts() {
                         backgroundColor: chartColors.bg,
                         titleColor: chartColors.text,
                         bodyColor: chartColors.text,
-                        borderColor: chartColors.cyanBorder,
+                        borderColor: chartColors.orangeBorder,
                         borderWidth: 2,
                         padding: 16,
                         titleFont: {
-                            family: "'Syne', sans-serif",
+                            family: "'Anton', sans-serif",
                             size: 14,
-                            weight: '600'
+                            weight: 400
                         },
                         bodyFont: {
-                            family: "'Instrument Serif', serif",
+                            family: "'JetBrains Mono', monospace",
                             size: 13
                         },
                         callbacks: {
@@ -706,12 +521,12 @@ function initCharts() {
                     y: {
                         beginAtZero: true,
                         grid: {
-                            color: 'rgba(0, 245, 212, 0.05)',
+                            color: 'rgba(255, 107, 53, 0.05)',
                             drawBorder: false
                         },
                         ticks: {
                             font: {
-                                family: "'Syne', sans-serif"
+                                family: "'JetBrains Mono', monospace"
                             }
                         }
                     },
@@ -722,9 +537,9 @@ function initCharts() {
                         },
                         ticks: {
                             font: {
-                                family: "'Syne', sans-serif",
+                                family: "'Anton', sans-serif",
                                 size: 12,
-                                weight: '500'
+                                weight: 400
                             }
                         }
                     }
@@ -741,3 +556,25 @@ function initCharts() {
         });
     }
 }
+
+// ===================================
+// Add hover effects to cards
+// ===================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.stat-card, .overview-card, .eda-card');
+
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+
+            card.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(255, 107, 53, 0.1), rgba(255, 255, 255, 0.02))`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.background = 'rgba(255, 255, 255, 0.02)';
+        });
+    });
+});
