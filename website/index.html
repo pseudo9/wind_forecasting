@@ -648,22 +648,7 @@
             <div class="section-header">
                 <span class="section-number">09</span>
                 <h2 class="section-title">Model Performance</h2>
-                <p class="section-subtitle">Multi-TSO forecasting results</p>
-            </div>
-
-            <div class="results-summary">
-                <div class="result-stat">
-                    <span class="stat-value">5.31%</span>
-                    <span class="stat-label">Mean Error Rate</span>
-                </div>
-                <div class="result-stat">
-                    <span class="stat-value">793.30 MW</span>
-                    <span class="stat-label">Mean Absolute Error</span>
-                </div>
-                <div class="result-stat">
-                    <span class="stat-value">0.8221</span>
-                    <span class="stat-label">Average R² Score</span>
-                </div>
+                <p class="section-subtitle">Multi-TSO forecasting results comparison</p>
             </div>
 
             <div class="results-table">
@@ -671,40 +656,30 @@
                     <thead>
                         <tr>
                             <th>TSO Zone</th>
-                            <th>MAE (MW)</th>
-                            <th>RMSE (MW)</th>
-                            <th>R² Score</th>
-                            <th>Error %</th>
+                            <th>LSTM MAE (MW)</th>
+                            <th>XGBoost MAE (MW)</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
                             <td>50 Hertz</td>
                             <td>954.88</td>
-                            <td>1,448.03</td>
-                            <td>0.7781</td>
-                            <td>5.83%</td>
+                            <td>323.66</td>
                         </tr>
                         <tr>
                             <td>Amprion</td>
                             <td>966.66</td>
-                            <td>1,448.53</td>
-                            <td>0.8387</td>
-                            <td>4.81%</td>
+                            <td>209.76</td>
                         </tr>
                         <tr>
                             <td>TenneT</td>
                             <td>923.46</td>
-                            <td>1,417.41</td>
-                            <td>0.7874</td>
-                            <td>5.64%</td>
+                            <td>464.50</td>
                         </tr>
                         <tr>
                             <td>TransnetBW</td>
                             <td>328.20</td>
-                            <td>504.57</td>
-                            <td>0.8844</td>
-                            <td>4.96%</td>
+                            <td>49.86</td>
                         </tr>
                     </tbody>
                 </table>
@@ -715,23 +690,18 @@
                 <div class="finding-cards">
                     <div class="finding-card">
                         <span class="finding-number">01</span>
-                        <h4>High R² Score</h4>
-                        <p>The model achieved an average R² score of 0.8221, explaining over 82% of variance in wind generation.</p>
+                        <h4>XGBoost Superior Performance</h4>
+                        <p>XGBoost significantly outperformed LSTM across all TSO zones, with MAE reductions ranging from 50% to 85% depending on the zone.</p>
                     </div>
                     <div class="finding-card">
                         <span class="finding-number">02</span>
-                        <h4>Low Error Rate</h4>
-                        <p>Average mean error rate of 5.31% across all TSO zones, below industry standard threshold (10-15% for inland wind).</p>
+                        <h4>Best Performing Zone</h4>
+                        <p>TransnetBW showed exceptional results with XGBoost (49.86 MW MAE), benefiting from smaller capacity and more predictable patterns.</p>
                     </div>
                     <div class="finding-card">
                         <span class="finding-number">03</span>
-                        <h4>Regional Variation</h4>
-                        <p>TransnetBW showed best performance (R²=0.8844), likely due to smaller capacity and more predictable patterns. Amprion achieved lowest error (4.81%).</p>
-                    </div>
-                    <div class="finding-card">
-                        <span class="finding-number">04</span>
-                        <h4>Consistent Performance</h4>
-                        <p>Model performed consistently across all four German transmission zones, demonstrating robustness to regional differences.</p>
+                        <h4>Consistent Outperformance</h4>
+                        <p>XGBoost demonstrated consistent superiority across all four German transmission zones, validating its practical choice for this forecasting task.</p>
                     </div>
                 </div>
             </div>
