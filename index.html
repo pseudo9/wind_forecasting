@@ -25,9 +25,11 @@
                 <li><a href="#overview">Overview</a></li>
                 <li><a href="#data-collection">Data</a></li>
                 <li><a href="#integration">Integration</a></li>
+                <li><a href="#eda">EDA</a></li>
                 <li><a href="#feature-engineering">Features</a></li>
                 <li><a href="#models">Models</a></li>
                 <li><a href="#results">Results</a></li>
+                <li><a href="#conclusions">Conclusions</a></li>
             </ul>
             <button class="menu-toggle" aria-label="Toggle menu">
                 <span></span>
@@ -150,7 +152,7 @@
 
             <div class="notebook-objective">
                 <h3>Overview</h3>
-                <p>This project uses three primary data sources to create a comprehensive dataset for wind energy forecasting. All data is sourced from publicly available repositories ensuring complete transparency and reproducibility.</p>
+                <p>This project integrates hourly energy time-series data from ENTSO-E with custom extracted ERA5 weather data to create a comprehensive forecasting system.</p>
             </div>
 
             <div class="data-sources">
@@ -164,7 +166,7 @@
                         <ul class="feature-list">
                             <li><strong>File:</strong> time_series.csv</li>
                             <li><strong>Period:</strong> 2015-2020</li>
-                            <li><strong>Contents:</strong> Load, wind generation, solar generation, capacity data</li>
+                            <li><strong>Contents:</strong> Load, wind generation, solar generation, capacity</li>
                             <li><strong>Coverage:</strong> Germany and individual TSO zones</li>
                         </ul>
                         <div class="source-meta">
@@ -223,7 +225,6 @@
 
             <div class="analysis-block">
                 <h3>Processing Steps</h3>
-                <p>Detailed processing of German wind farm registry data to extract coordinates, power capacity, and TSO zone assignments.</p>
                 
                 <div class="pipeline-items">
                     <div class="pipeline-item">
@@ -238,7 +239,7 @@
                         <span class="pipeline-tag">02</span>
                         <div>
                             <h4>TSO Mapping</h4>
-                            <p>Assign each wind farm to one of four German TSO zones: 50Hertz, Amprion, TenneT, TransnetBW</p>
+                            <p>Assign each wind farm to German TSO zones: 50Hertz, Amprion, TenneT, TransnetBW</p>
                         </div>
                     </div>
 
@@ -279,7 +280,6 @@
 
             <div class="analysis-block">
                 <h3>Processing Steps</h3>
-                <p>Extract ERA5 reanalysis data from Copernicus Climate Data Store and compute capacity-weighted weather averages for each TSO zone.</p>
                 
                 <div class="pipeline-items">
                     <div class="pipeline-item">
@@ -310,7 +310,7 @@
                         <span class="pipeline-tag">04</span>
                         <div>
                             <h4>Capacity-Weighted Aggregation</h4>
-                            <p>Compute TSO-specific averages weighted by each farm's power capacity for representative weather signal</p>
+                            <p>Compute TSO-specific averages weighted by each farm's power capacity</p>
                         </div>
                     </div>
                 </div>
@@ -364,32 +364,6 @@
                 </div>
             </div>
 
-            <div class="eda-grid">
-                <div class="eda-card">
-                    <h4>Power Curve Behavior</h4>
-                    <p>Wind turbines initiate generation at 1.5-2 m/s cut-in speed, achieve maximum output near 13 m/s, optimal efficiency within specific velocity ranges.</p>
-                </div>
-                <div class="eda-card">
-                    <h4>Regional Dominance</h4>
-                    <p>Northern zones (TenneT, 50Hertz) dominate with ~16,000 MW peak capacities each, leveraging favorable coastal wind conditions.</p>
-                </div>
-                <div class="eda-card">
-                    <h4>Seasonal Variations</h4>
-                    <p>Winter months peak dramatically (DJF) reaching optimal production levels, while summer (JJA) experiences reduced output.</p>
-                </div>
-                <div class="eda-card">
-                    <h4>Capacity Factor</h4>
-                    <p>Germany operates at 27.4% average capacity factor, reflecting intermittent nature of wind resources.</p>
-                </div>
-            </div>
-
-            <div class="chart-section">
-                <h3>Wind Energy Growth (2015-2020)</h3>
-                <div class="chart-wrapper">
-                    <canvas id="growthChart"></canvas>
-                </div>
-            </div>
-
             <div class="final-dataset">
                 <div class="dataset-header">
                     <h3>Final Dataset</h3>
@@ -407,17 +381,81 @@
         </div>
     </section>
 
-    <section id="feature-engineering" class="section">
+    <section id="eda" class="section">
         <div class="container">
             <div class="section-header">
                 <span class="section-number">06</span>
+                <h2 class="section-title">Exploratory Data Analysis</h2>
+                <p class="section-subtitle">Understanding wind energy patterns and regional characteristics</p>
+            </div>
+
+            <div class="eda-grid">
+                <div class="eda-card">
+                    <h4>Power Curve Behavior</h4>
+                    <p>Wind turbines initiate generation at 1.5-2 m/s cut-in speed, achieve maximum output near 13 m/s, optimal efficiency within specific velocity ranges.</p>
+                </div>
+                <div class="eda-card">
+                    <h4>Regional Division</h4>
+                    <p><strong>North Germany:</strong> Producers (TenneT, 50Hertz) | <strong>South Germany:</strong> Consumers</p>
+                </div>
+                <div class="eda-card">
+                    <h4>Seasonal Variations</h4>
+                    <p>Winter months peak dramatically (DJF) reaching optimal production levels, while summer (JJA) experiences reduced output.</p>
+                </div>
+                <div class="eda-card">
+                    <h4>Capacity Factor</h4>
+                    <p>Germany operates at 27.4% average capacity factor. Onshore dominates by capacity, but offshore is more consistent.</p>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <h3>Wind Energy Growth Trajectory (2015-2020)</h3>
+                <div class="chart-wrapper">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <div class="feature-categories">
+                <div class="feature-block">
+                    <h3>Regional TSO Insights</h3>
+                    <div class="weather-grid">
+                        <div class="weather-card">
+                            <div class="weather-icon">▶</div>
+                            <h4>TenneT</h4>
+                            <p>North and Central Germany - Highest generation (vast and open), especially from SW winds</p>
+                        </div>
+                        <div class="weather-card">
+                            <div class="weather-icon">◈</div>
+                            <h4>50Hertz</h4>
+                            <p>North East Germany - Huge clusters of turbines in specific spots, making local weather very important</p>
+                        </div>
+                        <div class="weather-card">
+                            <div class="weather-icon">⬡</div>
+                            <h4>Amprion</h4>
+                            <p>Western and Western-Central Germany - "Dead Zones" due to mountains and forests in certain directions</p>
+                        </div>
+                        <div class="weather-card">
+                            <div class="weather-icon">◉</div>
+                            <h4>TransnetBW</h4>
+                            <p>Southern Germany - Smallest region, narrow mountain valleys limitation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="feature-engineering" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">07</span>
                 <h2 class="section-title">Feature Engineering</h2>
                 <p class="section-subtitle"><a href="https://code.ovgu.de/uvam02in/dswp-energy/-/blob/main/Notebooks/feature_engg_selection.ipynb" target="_blank">feature_engg_selection.ipynb →</a></p>
             </div>
 
             <div class="notebook-objective">
-                <h3>Objective</h3>
-                <p>Create features that help the model predict better by transforming raw data into meaningful predictors, capturing temporal patterns and physical relationships.</p>
+                <h3>Support from EDA Insights</h3>
+                <p>EDA demonstrated that raw weather data alone is insufficient. Feature engineering played a pivotal role in model performance.</p>
             </div>
 
             <div class="feature-categories">
@@ -431,16 +469,25 @@
                         <div class="formula">month_sin = sin(2π × month / 12)</div>
                         <div class="formula">month_cos = cos(2π × month / 12)</div>
                     </div>
+                    <p class="feature-desc"><strong>Purpose:</strong> Capture daily and seasonal patterns</p>
                 </div>
 
                 <div class="feature-block">
                     <h3>Physical Wind Features</h3>
-                    <p class="feature-desc">Create physics-based features related to wind power generation:</p>
+                    <p class="feature-desc"><strong>Wind Power (v³):</strong> Wind generation increased exponentially with wind speed, making the cubic law essential</p>
                     <div class="formula-grid">
                         <div class="formula">wind_potential = wind_speed³</div>
                         <div class="formula">air_density = (sp × 100) / (287.05 × (t2m + 273.15))</div>
                         <div class="formula">wind_power = 0.5 × air_density × wind_speed³</div>
                     </div>
+                    <p class="feature-desc"><strong>Air Density:</strong> Cold, dense air exerts more force compared to warm, thin air</p>
+                    <p class="feature-desc"><strong>Purpose:</strong> Reflect physics of wind turbines</p>
+                </div>
+
+                <div class="feature-block">
+                    <h3>Directional Components</h3>
+                    <p class="feature-desc"><strong>U and V Vectors:</strong> Generation strongly depends on both wind speed and direction, making speed and direction coordinates critical</p>
+                    <p class="feature-desc"><strong>Purpose:</strong> Capture directional wind patterns</p>
                 </div>
 
                 <div class="feature-block">
@@ -449,22 +496,23 @@
                     <div class="lag-grid">
                         <div class="lag-item">
                             <span class="lag-label">gen_lag_1h</span>
-                            <span>Generation 1 hour ago</span>
+                            <span>Generation 1 hour ago - short-term momentum</span>
                         </div>
                         <div class="lag-item">
                             <span class="lag-label">gen_lag_2h</span>
-                            <span>Generation 2 hours ago</span>
+                            <span>Generation 2 hours ago - short-term trend</span>
                         </div>
                         <div class="lag-item">
                             <span class="lag-label">gen_lag_24h</span>
-                            <span>Generation 24 hours ago</span>
+                            <span>Generation 24 hours ago - daily patterns</span>
                         </div>
                     </div>
+                    <p class="feature-desc"><strong>Purpose:</strong> Leverage strong autocorrelation in wind generation data</p>
                 </div>
 
                 <div class="feature-block">
                     <h3>Load Feature Consideration</h3>
-                    <p class="feature-desc">Although load (energy demand) shows lower linear correlation with wind generation, it was retained during model training because removing it resulted in increased model error. Load may provide valuable context about overall grid conditions and demand patterns that indirectly influence wind power forecasting.</p>
+                    <p class="feature-desc">Although load shows lower linear correlation with wind generation, it was retained during model training because removing it resulted in increased error. Load provides valuable context about overall grid conditions and demand patterns that indirectly influence wind power forecasting.</p>
                 </div>
             </div>
 
@@ -480,15 +528,15 @@
                     <tbody>
                         <tr>
                             <td><code>hour_sin, hour_cos</code></td>
-                            <td>Cyclical hour representation capturing daily patterns</td>
+                            <td>Cyclical hour representation for daily patterns</td>
                         </tr>
                         <tr>
                             <td><code>month_sin, month_cos</code></td>
-                            <td>Cyclical month representation capturing annual patterns</td>
+                            <td>Cyclical month representation for annual patterns</td>
                         </tr>
                         <tr>
                             <td><code>wind_potential</code></td>
-                            <td>Cube of wind speed, proportional to kinetic energy</td>
+                            <td>Cube of wind speed (kinetic energy relationship)</td>
                         </tr>
                         <tr>
                             <td><code>air_density</code></td>
@@ -500,7 +548,7 @@
                         </tr>
                         <tr>
                             <td><code>gen_lag_1h, gen_lag_2h, gen_lag_24h</code></td>
-                            <td>Historical generation values for temporal context</td>
+                            <td>Historical generation for temporal context</td>
                         </tr>
                         <tr>
                             <td><code>wind_speed_100, wind_dir_100</code></td>
@@ -523,14 +571,14 @@
     <section id="models" class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-number">07</span>
+                <span class="section-number">08</span>
                 <h2 class="section-title">Model Implementation</h2>
                 <p class="section-subtitle"><a href="https://code.ovgu.de/uvam02in/dswp-energy/-/blob/main/Notebooks/LSTM.ipynb" target="_blank">LSTM.ipynb →</a></p>
             </div>
 
             <div class="notebook-objective">
-                <h3>Overview</h3>
-                <p>This notebook performs wind energy generation forecasting for Germany's four Transmission System Operators (TSOs). We employ LSTM (Long Short-Term Memory) networks for time-series forecasting and evaluate using Root Mean Squared Error (RMSE).</p>
+                <h3>Model Comparison Insights</h3>
+                <p>XGBoost model showed better performance than LSTM model. The cause of LSTM underperforming is likely due to limited data availability. Unlike "black-box" DL models, XGBoost provided clear feature importance metrics, identifying Wind Potential, Wind Speed, and Lag Features as most influential predictors. Training of XGBoost model was faster compared to LSTM.</p>
             </div>
 
             <div class="feature-categories">
@@ -538,14 +586,14 @@
                     <h3>Why LSTM?</h3>
                     <p class="feature-desc"><strong>Theoretical Superiority:</strong> LSTMs are designed for time-series forecasting due to their unique ability to manage sequential information and learn temporal dependencies.</p>
                     <p class="feature-desc"><strong>Memory Management:</strong> Unlike standard feed-forward networks, LSTMs possess an internal "memory" controlled by three distinct gates. This makes them ideal for wind forecasting, where the model must decide what to remember and what to ignore.</p>
-                    <p class="feature-desc"><strong>Feature Selection:</strong> Since LSTM has a forget gate, it can select features on its own, automatically learning which temporal features are most important for prediction.</p>
+                    <p class="feature-desc"><strong>Feature Selection:</strong> Since LSTM has a forget gate, it can select features on its own, automatically learning which temporal features are most important.</p>
                 </div>
 
                 <div class="feature-block">
                     <h3>Why RMSE?</h3>
-                    <p class="feature-desc"><strong>Same Units:</strong> We can express losses in MW (same unit as generation), making results comprehensible for grid operators.</p>
+                    <p class="feature-desc"><strong>Same Units:</strong> Express losses in MW (same unit as generation), making results comprehensible for grid operators.</p>
                     <p class="feature-desc"><strong>Differentiable:</strong> RMSE provides a smoother curve differentiable at all points, avoiding sharp corners that could confuse gradient descent optimization.</p>
-                    <p class="feature-desc"><strong>Focus on Large Errors:</strong> RMSE squares errors before averaging, so large deviations are penalized heavily (e.g., 3→9, 7→49). This is critical because large prediction errors could be catastrophic (complete blackout), while small deviations are acceptable. The model thus prioritizes avoiding major failures.</p>
+                    <p class="feature-desc"><strong>Focus on Large Errors:</strong> RMSE squares errors before averaging, so large deviations are penalized heavily (e.g., 3→9, 7→49). This is critical because large prediction errors could be catastrophic (complete blackout), while small deviations are acceptable. The model prioritizes avoiding major failures.</p>
                 </div>
             </div>
 
@@ -608,7 +656,7 @@
     <section id="results" class="section">
         <div class="container">
             <div class="section-header">
-                <span class="section-number">08</span>
+                <span class="section-number">09</span>
                 <h2 class="section-title">Model Performance</h2>
                 <p class="section-subtitle">Multi-TSO forecasting results</p>
             </div>
@@ -688,6 +736,46 @@
                         <h4>Consistent Performance</h4>
                         <p>Model performed consistently across all four German transmission zones, demonstrating robustness to regional differences.</p>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conclusions" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-number">10</span>
+                <h2 class="section-title">Conclusions</h2>
+                <p class="section-subtitle">Project achievements and key insights</p>
+            </div>
+
+            <div class="notebook-objective">
+                <h3>Project Achievement</h3>
+                <p>The project achieved an end-to-end pipeline for forecasting wind energy generation across Germany's four Transmission System Operators (TSOs). By integrating hourly energy time-series data from ENTSO-E with custom extracted ERA5 weather data.</p>
+            </div>
+
+            <div class="feature-categories">
+                <div class="feature-block">
+                    <h3>Key Challenges</h3>
+                    <p class="feature-desc"><strong>Data Collection:</strong> Collecting weather data was a major challenge. Since openly available free data is not available on the internet, extracting wind farms data from one source and using that to extract weather data from another was complex.</p>
+                    <p class="feature-desc"><strong>Feature Engineering:</strong> Raw weather data alone proved insufficient. Engineering physical features (Air Density, Wind Power Potential), temporal features (cyclical encoding), and lag features was essential for model performance.</p>
+                </div>
+
+                <div class="feature-block">
+                    <h3>Model Insights</h3>
+                    <p class="feature-desc">For simple tasks, many stakeholders want complex Deep Learning models that can be easily solved using traditional ML algorithms. Our findings:</p>
+                    <ul class="feature-list">
+                        <li><strong>XGBoost Performance:</strong> Showed better performance than LSTM model</li>
+                        <li><strong>LSTM Limitation:</strong> Underperformance likely due to limited data availability</li>
+                        <li><strong>Interpretability:</strong> XGBoost provided clear feature importance metrics</li>
+                        <li><strong>Top Predictors:</strong> Wind Potential, Wind Speed, Lag Features</li>
+                        <li><strong>Training Speed:</strong> XGBoost trained faster than LSTM</li>
+                    </ul>
+                </div>
+
+                <div class="feature-block">
+                    <h3>Practical Choice</h3>
+                    <p class="feature-desc">While both models successfully predicted wind energy generation, XGBoost proved to be the more practical choice for this specific dataset. It offered a balance of accuracy, training speed, and interpretability. The LSTM model demonstrated the potential of Deep Learning to capture complex temporal dynamics but came with higher computational costs.</p>
                 </div>
             </div>
         </div>
