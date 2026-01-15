@@ -563,23 +563,26 @@
             </div>
 
             <div class="notebook-objective">
-                <h3>Model Comparison Insights</h3>
-                <p>XGBoost model showed better performance than LSTM model. The cause of LSTM underperforming is likely due to limited data availability. Unlike "black-box" DL models, XGBoost provided clear feature importance metrics, identifying Wind Potential, Wind Speed, and Lag Features as most influential predictors. Training of XGBoost model was faster compared to LSTM.</p>
+                <h3>Dual Forecasting Approach</h3>
+                <p><strong>LSTM Model:</strong> Designed for 24-hour day-ahead forecasting to support energy trading and grid planning decisions made a day in advance.</p>
+                <p><strong>XGBoost Model:</strong> Optimized for t+1 hour short-term operational forecasting, providing real-time predictions for immediate grid balancing and operational decisions. XGBoost demonstrated superior performance for this short-term task, offering clear feature importance metrics and faster training times compared to LSTM.</p>
             </div>
 
             <div class="feature-categories">
                 <div class="feature-block">
-                    <h3>Why LSTM?</h3>
-                    <p class="feature-desc"><strong>Theoretical Superiority:</strong> LSTMs are designed for time-series forecasting due to their unique ability to manage sequential information and learn temporal dependencies.</p>
-                    <p class="feature-desc"><strong>Memory Management:</strong> Unlike standard feed-forward networks, LSTMs possess an internal "memory" controlled by three distinct gates. This makes them ideal for wind forecasting, where the model must decide what to remember and what to ignore.</p>
-                    <p class="feature-desc"><strong>Feature Selection:</strong> Since LSTM has a forget gate, it can select features on its own, automatically learning which temporal features are most important.</p>
+                    <h3>Why LSTM for 24-Hour Day-Ahead Forecasting?</h3>
+                    <p class="feature-desc"><strong>Long-Term Planning:</strong> LSTMs are designed for 24-hour day-ahead forecasting, which is essential for energy market trading, reserve capacity planning, and next-day grid management strategies.</p>
+                    <p class="feature-desc"><strong>Temporal Dependencies:</strong> LSTMs excel at capturing long-term patterns and sequential dependencies across multiple hours, making them ideal for predicting the full 24-hour generation profile needed for day-ahead market participation.</p>
+                    <p class="feature-desc"><strong>Memory Management:</strong> Unlike standard feed-forward networks, LSTMs possess an internal "memory" controlled by three distinct gates (input, forget, output). This allows them to remember important patterns from hours ago while making predictions for the next 24 hours.</p>
+                    <p class="feature-desc"><strong>Complex Pattern Recognition:</strong> The LSTM's forget gate automatically learns which temporal features are most important for day-ahead predictions, capturing seasonal patterns, daily cycles, and weather evolution over longer time horizons.</p>
                 </div>
 
                 <div class="feature-block">
-                    <h3>Why XGBoost?</h3>
-                    <p class="feature-desc"><strong>Non-Linear Relationship:</strong> From our EDA, we learned that wind energy generation has a non-linear relationship with wind speed. The generation starts at around 3m/s (cut-in speed) and peaks around 12-13 m/s and then drops. Compared to linear models, tree models are naturally better when we work with non-linear data.</p>
-                    <p class="feature-desc"><strong>Outlier Sensitivity:</strong> Generation is not always predictable. Some days there might be no generation at all due to technical failure, low demand, or extreme weather events. These present as outliers in our data. XGBoost is more sensitive to outliers compared to other models, hence these events are given more importance.</p>
-                    <p class="feature-desc"><strong>Feature Importance:</strong> It is important to understand which features are actually influencing the generation and by how much. XGBoost provides plot_importance functionality to extract this information easily (implemented in our code).</p>
+                    <h3>Why XGBoost for t+1 Hour Forecasting?</h3>
+                    <p class="feature-desc"><strong>Short-Term Operational Focus:</strong> XGBoost excels at t+1 hour (1-hour ahead) predictions, which are critical for real-time grid balancing, immediate load adjustments, and operational decision-making within the control room.</p>
+                    <p class="feature-desc"><strong>Non-Linear Relationship:</strong> From our EDA, we learned that wind energy generation has a non-linear relationship with wind speed. The generation starts at around 3m/s (cut-in speed) and peaks around 12-13 m/s and then drops. Tree-based models like XGBoost are naturally superior for capturing these non-linear patterns in short-term forecasts.</p>
+                    <p class="feature-desc"><strong>Rapid Response to Changes:</strong> For operational forecasting, the model must quickly adapt to sudden changes in weather conditions. XGBoost's sensitivity to recent patterns and outliers makes it ideal for detecting immediate shifts that impact the next hour's generation.</p>
+                    <p class="feature-desc"><strong>Feature Importance & Interpretability:</strong> Operators need to understand which factors drive short-term changes. XGBoost provides clear feature importance metrics, helping grid operators make informed real-time decisions.</p>
                 </div>
 
                 <div class="feature-block">
@@ -651,7 +654,7 @@
             <div class="section-header">
                 <span class="section-number">09</span>
                 <h2 class="section-title">Model Performance</h2>
-                <p class="section-subtitle">Multi-TSO forecasting results comparison</p>
+                <p class="section-subtitle">LSTM: 24-hour day-ahead | XGBoost: t+1 hour operational forecast</p>
             </div>
 
             <div class="results-table">
@@ -659,8 +662,8 @@
                     <thead>
                         <tr>
                             <th>TSO Zone</th>
-                            <th>LSTM RMSE (MW)</th>
-                            <th>XGBoost RMSE (MW)</th>
+                            <th>LSTM RMSE (MW)<br><small>24-hour day-ahead</small></th>
+                            <th>XGBoost RMSE (MW)<br><small>t+1 hour forecast</small></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -693,18 +696,18 @@
                 <div class="finding-cards">
                     <div class="finding-card">
                         <span class="finding-number">01</span>
-                        <h4>XGBoost Superior Performance</h4>
-                        <p>XGBoost significantly outperformed LSTM across all TSO zones, with RMSE reductions ranging from 67% to 90% depending on the zone.</p>
+                        <h4>Dual Forecasting Strategy</h4>
+                        <p>Different models optimized for different time horizons: XGBoost excels at t+1 hour operational forecasts with RMSE as low as 49.86 MW, while LSTM handles 24-hour day-ahead predictions for market planning.</p>
                     </div>
                     <div class="finding-card">
                         <span class="finding-number">02</span>
-                        <h4>Best Performing Zone</h4>
-                        <p>TransnetBW showed exceptional results with XGBoost (49.86 MW RMSE), benefiting from smaller capacity and more predictable patterns.</p>
+                        <h4>Short-Term Operational Excellence</h4>
+                        <p>XGBoost's t+1 hour forecasts provide exceptional accuracy for real-time grid operations, with TransnetBW achieving just 49.86 MW RMSE, enabling precise minute-to-minute grid balancing decisions.</p>
                     </div>
                     <div class="finding-card">
                         <span class="finding-number">03</span>
-                        <h4>Consistent Outperformance</h4>
-                        <p>XGBoost demonstrated consistent superiority across all four German transmission zones, validating its practical choice for this forecasting task.</p>
+                        <h4>Complementary Approaches</h4>
+                        <p>The combination of LSTM for day-ahead planning and XGBoost for immediate operational needs creates a comprehensive forecasting system suitable for both trading and real-time grid management.</p>
                     </div>
                 </div>
             </div>
@@ -733,19 +736,19 @@
 
                 <div class="feature-block">
                     <h3>Model Insights</h3>
-                    <p class="feature-desc">For simple tasks, many stakeholders want complex Deep Learning models that can be easily solved using traditional ML algorithms. Our findings:</p>
+                    <p class="feature-desc">Different forecasting horizons require different modeling approaches. Our dual-model strategy demonstrates the importance of matching model architecture to prediction timeframe:</p>
                     <ul class="feature-list">
-                        <li><strong>XGBoost Performance:</strong> Showed better performance than LSTM model</li>
-                        <li><strong>LSTM Limitation:</strong> Underperformance likely due to limited data availability</li>
-                        <li><strong>Interpretability:</strong> XGBoost provided clear feature importance metrics</li>
-                        <li><strong>Top Predictors:</strong> Wind Potential, Wind Speed, Lag Features</li>
-                        <li><strong>Training Speed:</strong> XGBoost trained faster than LSTM</li>
+                        <li><strong>Time Horizon Specialization:</strong> XGBoost optimized for t+1 hour operational forecasting; LSTM designed for 24-hour day-ahead planning</li>
+                        <li><strong>XGBoost Operational Excellence:</strong> Superior performance for short-term predictions with faster training and lower computational costs</li>
+                        <li><strong>LSTM Strategic Planning:</strong> Captures long-term temporal dependencies essential for day-ahead market participation and grid planning</li>
+                        <li><strong>Interpretability:</strong> XGBoost provides clear feature importance for operational decisions (Wind Potential, Wind Speed, Lag Features)</li>
+                        <li><strong>Complementary Deployment:</strong> Together, both models serve different but equally critical grid management needs</li>
                     </ul>
                 </div>
 
                 <div class="feature-block">
-                    <h3>Practical Choice</h3>
-                    <p class="feature-desc">While both models successfully predicted wind energy generation, XGBoost proved to be the more practical choice for this specific dataset. It offered a balance of accuracy, training speed, and interpretability. The LSTM model demonstrated the potential of Deep Learning to capture complex temporal dynamics but came with higher computational costs.</p>
+                    <h3>Practical Implementation Strategy</h3>
+                    <p class="feature-desc">Both models serve critical but distinct operational needs. XGBoost provides the accuracy, speed, and interpretability required for real-time operational forecasting (t+1 hour), enabling immediate grid balancing decisions. LSTM captures the complex temporal patterns needed for day-ahead market participation and strategic planning (24-hour forecasts). This dual-model approach reflects real-world grid operations, where both short-term operational precision and long-term strategic forecasting are essential for reliable renewable energy integration.</p>
                 </div>
             </div>
         </div>

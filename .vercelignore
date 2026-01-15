@@ -8,12 +8,10 @@ dataset/
 # XML files
 *.xml
 
-# Test files
-test.txt
-
 # Git
 .git/
 .gitignore
 
-# README
+# Documentation
 README.md
+DEPLOYMENT.md
