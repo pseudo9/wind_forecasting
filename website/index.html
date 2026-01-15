@@ -369,7 +369,7 @@
             <div class="section-header">
                 <span class="section-number">06</span>
                 <h2 class="section-title">Exploratory Data Analysis</h2>
-                <p class="section-subtitle">Understanding wind energy patterns and regional characteristics</p>
+                <p class="section-subtitle"><a href="https://code.ovgu.de/uvam02in/dswp-energy/-/blob/main/Notebooks/EDA.ipynb" target="_blank">EDA.ipynb →</a></p>
             </div>
 
             <div class="eda-grid">
@@ -570,6 +570,13 @@
                     <p class="feature-desc"><strong>Theoretical Superiority:</strong> LSTMs are designed for time-series forecasting due to their unique ability to manage sequential information and learn temporal dependencies.</p>
                     <p class="feature-desc"><strong>Memory Management:</strong> Unlike standard feed-forward networks, LSTMs possess an internal "memory" controlled by three distinct gates. This makes them ideal for wind forecasting, where the model must decide what to remember and what to ignore.</p>
                     <p class="feature-desc"><strong>Feature Selection:</strong> Since LSTM has a forget gate, it can select features on its own, automatically learning which temporal features are most important.</p>
+                </div>
+
+                <div class="feature-block">
+                    <h3>Why XGBoost?</h3>
+                    <p class="feature-desc"><strong>Non-Linear Relationship:</strong> From our EDA, we learned that wind energy generation has a non-linear relationship with wind speed. The generation starts at around 3m/s (cut-in speed) and peaks around 12-13 m/s and then drops. Compared to linear models, tree models are naturally better when we work with non-linear data.</p>
+                    <p class="feature-desc"><strong>Outlier Sensitivity:</strong> Generation is not always predictable. Some days there might be no generation at all due to technical failure, low demand, or extreme weather events. These present as outliers in our data. XGBoost is more sensitive to outliers compared to other models, hence these events are given more importance.</p>
+                    <p class="feature-desc"><strong>Feature Importance:</strong> It is important to understand which features are actually influencing the generation and by how much. XGBoost provides plot_importance functionality to extract this information easily (implemented in our code).</p>
                 </div>
 
                 <div class="feature-block">
