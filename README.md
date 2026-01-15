@@ -1,5 +1,10 @@
 # German Wind Energy Forecasting
 
+[![Live Website](https://img.shields.io/badge/Live-Website-orange?style=for-the-badge&logo=vercel)](https://dswp-energy.vercel.app)
+[![GitLab](https://img.shields.io/badge/GitLab-Repository-blue?style=for-the-badge&logo=gitlab)](https://code.ovgu.de/uvam02in/dswp-energy)
+
+**🌐 Live Website:** [https://dswp-energy.vercel.app](https://dswp-energy.vercel.app)
+
 This project presents a comprehensive analysis and deep learning-based forecasting of wind power generation across Germany's four major transmission system operator (TSO) zones: 50Hertz, Amprion, TenneT, and TransnetBW. The primary objective is to provide accurate day-ahead (24-hour) predictions of wind energy production, a critical task for grid stability, energy trading, and renewable energy integration.
 
 ## Project Overview
